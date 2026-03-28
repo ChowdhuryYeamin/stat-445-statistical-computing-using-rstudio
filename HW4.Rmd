@@ -1,0 +1,585 @@
+---
+title: 'Homework #4'
+author: 'Name: Yeamin Chowdhury'
+output:
+  html_document: default
+  pdf_document: default
+editor_options:
+  markdown:
+    wrap: sentence
+---
+
+## Question 1
+
+Let's study relational operators for vectors.
+
+You want to figure out whether your activity on social media platforms have paid off and decide to look at your results for LinkedIn and Facebook.
+
+Suppose you have recorded the daily number of views your LinkedIn profile had the previous week and stored them in a vector, `linkedin`.
+
+You also recorded the number of views your Facebook profile had the previous week and saved them in another vector, `facebook`.
+
+Each of the vectors contains the number of profile views your LinkedIn and Facebook profiles had over the last seven days.
+A variable `days` shows the days of the week.
+
+```{r}
+linkedin <- c(16, 9, 13, 5, 2, 17, 14)
+facebook <- c(17, 7, 5, 16, 8, 13, 14)
+days <- c("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
+```
+
+**(a)** On which days did the number of LinkedIn profile views exceed 15?
+(Find the names of the days such as Mon)
+
+```{r error=T}
+days[linkedin > 15]
+
+```
+
+**(b)** When was your LinkedIn profile viewed only 5 times or fewer?
+(Find the names of the days such as Mon)
+
+```{r error=T}
+c
+```
+
+**(c)** When was your LinkedIn profile visited more often than your Facebook profile?
+(Find the names of the days such as Mon)
+
+```{r error=T}
+days[linkedin > facebook]
+```
+
+**(d)** We saved the number of LinkedIn profile views on the first day (Sunday) as `first`.
+
+```{r error=T}
+first <- linkedin[1]
+```
+
+Check whether `first` is less than 5 or greater than 10.
+(Your output will be a logical value)
+
+```{r error=T}
+first < 5 || first > 10
+```
+
+**(e)** Check whether `first` is greater than 15, but smaller than or equal to 20.
+(Your output will be a logical value)
+
+```{r error=T}
+first > 15 && first <= 20
+```
+
+## Question 2
+
+In this question, you will take a trip to Vegas, where you will learn how to analyze your gambling results using vectors in R.
+
+We continue HW3 Question 9 and defined `poker`, `roulette`, and `selection` in HW3 as below.
+
+```{r}
+poker <- c(140, -50, 20, -120, 240)
+roulette <- c(-24,-50, 100, -350, 10)
+selection <- poker > 0
+```
+
+**(a)** In `poker` and `roulette`, each vector element refers to a day of the week but it is hard to tell which element belongs to which day.
+It would be nice if you could show that in the vector itself.
+
+R code below names the elements in `poker` with the days of the week.
+Add code to do the same thing for `roulette`.
+
+```{r error=T}
+names(poker) <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+names(roulette) <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+
+
+
+```
+
+**(b)** In part (a), we typed the days of the week twice for `poker` and `roulette`.
+
+Being lazy, we may create a variable `days` that contains the days of the week, and then use it to name the elements of `poker` and `roulette`.
+
+By doing this, we don't need to type the same character vector twice but have an efficient code.
+
+```{r error=T}
+days <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+
+names(poker) <- days
+names(roulette) <- days
+```
+
+**(c)** Use `selection` in square brackets to assign the amounts that you won on the profitable days to the variable `poker_winning_days`.
+Recall that `selection` is a logical vector.
+
+```{r error=T}
+poker_winning_days <- selection[selection]
+print(poker_winning_days)
+```
+
+**(d)** Redo part (c), but use only `poker` and square brackets.
+(Do not use a variable `selection`)
+
+```{r error=T}
+poker_winning_days <- poker > 0
+poker_winning_days <- poker_winning_days[poker_winning_days]
+print(poker_winning_days)
+```
+
+Make sure that you have the same output as in part (c).
+
+**(e)** By using `-` sign in square brackets, find the amounts how much you won or lost on Tuesday, Wednesday, and Thursday (that is, all days of the week **except** Monday and Friday).
+
+```{r error=T}
+poker[-c(1,5)]
+```
+
+**(f)** Using double equals, test if earnings from poker and roulette are equal for each day.
+
+```{r error=T}
+are_equal <- poker == roulette
+are_equal
+```
+
+**(g)** Using `all.equal()` function, test if earnings from poker and roulette are equal for all days.
+
+```{r error=T}
+all.equal(poker, roulette)
+```
+
+**(h)** You believe that the total amount of money you have won/lost with poker is greater than 0.
+Using `isTRUE()` function, check if you're correct.
+
+```{r error=T}
+isTRUE(sum(poker) > 0)
+
+```
+
+**(i)** Someone asks you if you have played poker for 5 days.
+Using `length()` and `identical()` function, answer their question.
+
+```{r error=T}
+identical(length(poker), as.integer(5))
+```
+
+**(j)** In fact, you have played poker for 5 days.
+However, you might get `FALSE` in part (i).
+Explain why.
+If you got `TRUE` in part (i), skip this question.
+
+**Answer**:
+
+**(k)** Someone asks you again if you have never won money with roulette for 5 days.
+That's not true!
+Using `all()` function, confirm that they are wrong.
+
+```{r error=T}
+all(roulette <= 0)
+```
+
+**(l)** Someone heard that the total amount of money you have won with poker is \$230.
+They ask you if you have always won with poker for 5 days you played.
+Using `any()` function, answer their question.
+
+```{r error=T}
+any(poker < 0)
+```
+
+## Question 3
+
+**(a)** Create a $3\times 4$ matrix `x` using the following vector of 18 values: `c(10,5,1,4,7,4,3,3,1,3,4,3)`.
+
+```{r error=T}
+x <- matrix(c(10,5,1,4,7,4,3,3,1,3,4,3), 3,4)
+print(x)  # to confirm your answer
+```
+
+**(b)** Using `x`, identify the dimension-specific index positions of elements that are either 3 OR 4.
+
+Recall that elements of a matrix are described with two indices.
+The ($i$,$j$)th element of a matrix is in the $i$-th row and $j$-th column.
+
+In this question, you need to find all possible values of $i$ and $j$, having entries either 3 or 4.
+
+```{r error=T}
+x[3, c(3,4)]
+```
+
+**(c)** Replace all elements in `x` that are less than 3 OR greater than or equal to 7 with the value 100.
+
+```{r error=T}
+x[x < 3 | x >= 7] <- 100
+print(x)  # to confirm your answer
+```
+
+## Question 4
+
+We have a vector `myfactor` as below.
+
+```{r}
+myfactor <- factor(c("LOW", "MED", "LOW", "MED", "MED", "HIGH"), 
+                   ordered=T, 
+                   levels=c("LOW", "MED", "HIGH"))
+myfactor
+```
+
+Using `which()` function, determine the indices of elements with `"MED"` level.
+
+```{r error=T}
+indices <- which(myfactor == "MED")
+indices
+```
+
+## Question 5
+
+We have a vector `wow` which is randomly generated from a normal distribution.
+
+```{r}
+set.seed(2023)
+wow <- rnorm(1000)
+wow
+```
+
+Find the location (index) of the minimum of `wow`.
+
+```{r error=T}
+minimum_index <- which.min(wow)
+minimum_index
+
+```
+
+## Question 6
+
+We have a vector `death` containing the number of annual deaths in road accidents for half the US states.
+
+```{r}
+death <- c(968, 43, 588, 640, 4743, 566, 325, 118, 115, 1545, 1302, 262, 220, 
+           1410, 833, 669, 911, 1037, 1196, 616, 766, 2120, 841, 648, 1289, 259)
+```
+
+**(a)** Find the largest number in `death`.
+
+```{r error=T}
+largest <- max(death)
+largest
+```
+
+**(b)** Find the smallest number in `death`.
+
+```{r error=T}
+smallest <- min(death)
+smallest
+```
+
+## Question 7
+
+Suppose that you are leading a research team of five data analysts and that you want to evaluate their performance.
+To do this, you track their speed, evaluate each analyst as `"slow"`, `"medium"` or `"fast"`, and save the results in `speed`.
+
+**(a)** Assign `speed` a vector with 5 entries, one for each analyst.
+Each entry should be either `"slow"`, `"medium"`, or `"fast"`.
+
+Analyst 1 is medium, Analyst 2 is slow, Analyst 3 is slow, Analyst 4 is medium, and Analyst 5 is fast.
+
+```{r error=T}
+speed <-c("medium", "slow", "slow", "medium", "fast")
+print(speed)
+```
+
+**(b)** The categories of `speed` have a natural ordering.
+Convert `speed` to an ordered factor vector.
+
+```{r error=T}
+speed <- factor(speed, ordered = TRUE, levels = c("slow", "medium", "fast"))
+print(speed)
+```
+
+**(c)** Let us summarize the performance rating of the five analysts.
+Find how many analysts received the rating of `"slow"`, `"medium"`, and `"fast"`, respectively, by using an R function.
+
+```{r error=T}
+count <- table(speed)
+print(count)
+
+```
+
+**(d)** Having a bad day at work, Analyst 2 enters your office and starts complaining that Analyst 5 is slowing down the entire project.
+To check if his statement is true, you decide to compare the performance rating of Analyst 2 to that of Analyst 5.
+Is Analyst 2 faster than Analyst 5?
+Use a relational operator.
+
+```{r error=T}
+speed[2] > speed[5]
+
+```
+
+For a factor vector, we cannot compare different elements (see Chapter 4 page 42).
+However, it is possible for an **ordered** factor vector.
+That is, we can compare if one element is greater than the other in the ordered factor vector.
+
+## Question 8
+
+A variable `class` has the class standing of students in Stat 445/645 course.
+
+```{r}
+class <- c("Junior", "Senior", "Senior", "Senior", "Senior", "Senior", "Senior", "Senior", 
+           "Senior", "Senior", "Senior", "Senior", "Senior", "Senior", "Senior", "Senior", 
+           "Senior", "Senior", "Senior", "Senior", "Junior", "Senior", "Senior", "Senior", 
+           "Senior", "PhD", "PhD", "Masters", "Masters", "Masters", "Masters", "Masters", 
+           "PhD", "Masters", "PhD", "Graduate Special")
+```
+
+**(a)** Identify all the unique values in a variable `class`.
+
+```{r error=T}
+unique_classes <- unique(class)
+print(unique_classes)
+
+```
+
+**(b)** Find the number of students for each class standing by using a single R command.
+
+```{r error=T}
+table(class)
+```
+
+## Question 9
+
+In a small town, we recorded the ages of COVID-19 patients as below.
+
+```{r}
+age <- c(50,34,63,23,75,23,12,45,3,34,64,43,13,66,34,45,46,49,23,63,88)
+```
+
+Instead of actual ages, we will use the following classification of age groups.
+
+Group 1: younger than 10, Group 2: 10-19, Group 3: 20-29, Group 4: 30-39, Group 5: 40-49, Group 6: 50-59, Group 7: 60-69, Group 8: 70-79, Group 9: 80 or older
+
+Using `cut()` function, save the age group into `age_grouped`.
+
+```{r error=T}
+breaks <- c(-Inf, 9, 19, 29, 39, 49, 59, 69, 79, Inf)
+labels <- c("Group 1", "Group 2", "Group 3", "Group 4", "Group 5", "Group 6", "Group 7", "Group 8", "Group 9")
+age_grouped <- cut(age, breaks = breaks, labels = labels, right = TRUE)
+print(age_grouped)
+
+```
+
+## Question 10
+
+**(a)** We have the following variables: `my_numeric`, `my_character`, `my_logical`.
+
+```{r}
+my_numeric <- 445
+my_character <- "Stat"
+my_logical <- TRUE
+```
+
+Change `my_numeric` to a character variable, `my_character` to a logical variable, `my_logical` to a numeric variable.
+
+```{r error=T}
+my_numeric <- as.character(my_numeric)
+my_character <- as.logical(my_character)
+my_logical <- as.numeric(my_logical)
+my_numeric
+my_character
+my_logical
+```
+
+**(b)** If you got an error message or `NA` in part (a), explain why.
+
+**Answer**: It is not possible to convert a character value to logical value in R
+
+## Question 11
+
+Consider the following variable `x`:
+
+```{r}
+x <- c(13563, -14156, -14319, 16981, 12921, 11979, 9568, 8833, -12968, 8133)
+```
+
+In this question, an infinite value means both $\infty$ and $-\infty$.
+Do not use `is.infinite()` function.
+
+**(a)** Calculate $x^{75}$ and save the output as `x2`.
+
+```{r error=T}
+x2 <- x^75
+print(x2)
+```
+
+**(b)** Check whether each element of `x2` is infinite or not.
+
+```{r error=T}
+is.infinite(x2)
+
+```
+
+**(c)** Print out all elements of `x2` that are not infinite (neither $\infty$ nor $-\infty$).
+
+x[x !=
+Inf \| x !=
+Inf]
+
+```{r error=T}
+x2[!is.infinite(x2)]
+
+```
+
+## Question 12
+
+We have a $3 \times 4$ matrix `Y` defined as below:
+
+```{r}
+Y <- matrix(c(77875, 27551, 23764, -36478, -35466, -73333, 36599, -70585, 
+              -39803, 55976, 76694, 47032), nrow=3, byrow=T)
+print(Y)
+```
+
+**(a)** Raise `Y` to a power of 65 and divide by infinity.
+Save the output as `Y2`.
+
+```{r error=T}
+Y2 <- (Y^65) / Inf
+print(Y2)
+```
+
+**(b)** Identify the dimension-specific indexes of the entries of `Y2` that are `NaN`.
+
+```{r error=T}
+nan_indexes <- which(is.nan(Y2), arr.ind = TRUE)
+print(nan_indexes)
+```
+
+**(c)** Raise `Y` to a power of 67 and save it as `Y3`.
+
+```{r error=T}
+Y3 <- Y^67
+print(Y3)
+```
+
+**(d)** Find the number of elements of `Y3` that are either negative infinity OR infinity.
+
+```{r error=T}
+num_inf <- sum(Y3 == Inf | Y3 == -Inf)
+print(num_inf)
+
+```
+
+## Question 13
+
+Consider the following variable `z`.
+
+```{r error=T}
+z <- c(4.3, 2.2, 2.4, NaN, 3.3, 3.1, 3.4, NA)
+```
+
+**(a)** Find the index positions of `z` that are `NaN`.
+
+```{r error=T}
+nan_indexes <- which(is.nan(z), arr.ind = TRUE)
+nan_indexes
+```
+
+**(b)** Find the index positions of `z` that are `NA`.
+
+```{r error=T}
+na_indexes <- which(is.na(z), arr.ind = TRUE)
+na_indexes
+```
+
+## Question 14
+
+A matrix `air` has daily air quality measurements in New York from May to July in 1973 with the following five variables:
+
+[,1] Mean ozone in parts per billion from 1300 to 1500 hours
+
+[,2] Average wind speed in miles per hour at 0700 and 1000 hours
+
+[,3] Maximum daily temperature in degrees Fahrenheit
+
+[,4] Month (1--12)
+
+[,5] Day of month (1--31)
+
+```{r}
+air <- matrix(c(41, 36, 12, 18, NA, 28, 23, 19, 8, NA, 7, 16, 11, 14, 18, 14, 34, 6, 30, 
+                11, 1, 11, 4, 32, NA, NA, NA, 23, 45, 115, 37, NA, NA, NA, NA, NA, NA, 29, 
+                NA, 71, 39, NA, NA, 23, NA, NA, 21, 37, 20, 12, 13, NA, NA, NA, NA, NA, 
+                NA, NA, NA, NA, NA, 135, 49, 32, NA, 64, 40, 77, 97, 97, 85, NA, 10, 27, 
+                NA, 7, 48, 35, 61, 79, 63, 16, NA, NA, 80, 108, 20, 52, 82, 50, 64, 59, 
+                7.4, 8.0, 12.6, 11.5, 14.3, 14.9, 8.6, 13.8, 20.1, 8.6, 6.9, 9.7, 9.2, 
+                10.9, 13.2, 11.5, 12.0, 18.4, 11.5, 9.7, 9.7, 16.6, 9.7, 12.0, 16.6, 14.9, 
+                8.0, 12.0, 14.9, 5.7, 7.4, 8.6, 9.7, 16.1, 9.2, 8.6, 14.3, 9.7, 6.9, 13.8, 
+                11.5, 10.9, 9.2, 8.0, 13.8, 11.5, 14.9, 20.7, 9.2, 11.5, 10.3, 6.3, 1.7, 
+                4.6, 6.3, 8.0, 8.0, 10.3, 11.5, 14.9, 8.0, 4.1, 9.2, 9.2, 10.9, 4.6, 10.9, 
+                5.1, 6.3, 5.7, 7.4, 8.6, 14.3, 14.9, 14.9, 14.3, 6.9, 10.3, 6.3, 5.1, 11.5, 
+                6.9, 9.7, 11.5, 8.6, 8.0, 8.6, 12.0, 7.4, 7.4, 7.4, 9.2, 67, 72, 74, 62, 
+                56, 66, 65, 59, 61, 69, 74, 69, 66, 68, 58, 64, 66, 57, 68, 62, 59, 73, 61, 
+                61, 57, 58, 57, 67, 81, 79, 76, 78, 74, 67, 84, 85, 79, 82, 87, 90, 87, 93, 
+                92, 82, 80, 79, 77, 72, 65, 73, 76, 77, 76, 76, 76, 75, 78, 73, 80, 77, 83, 
+                84, 85, 81, 84, 83, 83, 88, 92, 92, 89, 82, 73, 81, 91, 80, 81, 82, 84, 87, 
+                85, 74, 81, 82, 86, 85, 82, 86, 88, 86, 83, 81, rep(5,31), rep(6,30), 
+                rep(7,31), 1:31, 1:30, 1:31), ncol=5, byrow=F)
+air
+```
+
+**(a)** Using `which.max()` or `which.min()` function, find the date (Month and Day) with the highest average wind speed recorded.
+
+```{r error=T}
+max_wind <- which.max(air[,2])
+max_wind_month <- air[max_wind, 4]
+max_wind_day <- air[max_wind, 5]
+
+print(paste("Month:", max_wind_month, "Day:", max_wind_day))
+
+
+```
+
+**Hint**: Find the (row) index of the highest average wind speed (second column) and then extract the values of the fourth and fifth columns in that row.
+
+For example, if the highest average wind speed is in the 10th row, extract the values of the fourth and fifth columns in the 10th row.
+That is, (10, 4)th and (10, 5)th elements.
+
+**(b)** For each day, check whether the maximum daily temperature (third column) was higher than 80 or not.
+Your output should be a logical valued vector.
+
+```{r error=T}
+air[,3] > 80
+```
+
+**(c)** Using `sum()` function, find the number of days on which the maximum daily temperature (third column) was higher than 80.
+(Hint: Use the R code from part b)
+
+```{r error=T}
+sum(air[,3] > 80)
+```
+
+**(d)** Calculate the average of mean ozone (first column).
+Exclude missing values from your calculation.
+
+```{r error=T}
+mean(air[,1])
+```
+
+**(e)** For each day, check if mean ozone (first column) has a missing value.
+Your output should be a logical valued vector.
+
+```{r error=T}
+is.na(air[,1])
+```
+
+**(f)** Using the R code from part (e), replace all missing values in mean ozone with 0.
+
+```{r error=T}
+ozone_values <- air[,1]
+na_indices <- is.na(ozone_values)
+ozone_values[na_indices] <- 0
+ozone_values
+```
+
+**(g)** Calculate the average of mean ozone (first column) after replacing missing values in part (f).
+
+```{r error=T}
+mean(air[,1])
+```

@@ -1,0 +1,842 @@
+---
+title: "Homework #8"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+## Question 1
+
+In HW 7 Question 7 part b, a vector `linkedin` contains the number of views your LinkedIn profile had in the last seven days.
+We had a `for` loop that iterates over all the elements of `linkedin` and prints out every element separately.
+
+Let's modify your `for` loop.
+
+**(a)** Add code to the `for` loop that loops over the elements of the `linkedin` vector:
+
+-   If the value of an element exceeds 10, print out `"You're popular!"`.
+
+-   If the value of an element does not exceed 10, print out `"Be more visible!"`.
+
+```{r error=T}
+linkedin <- c(16, 9, 13, 5, 2, 17, 14)
+
+for (i in linkedin) {
+  print(i)
+  
+  if (i > 10) {
+    print("You're popular!")
+  } else {
+    print("Be more visible!")
+  }
+}
+```
+
+**(b)** Let's extend your `for` loop more.
+Copy and paste your `if`-`else` statement from part (a).
+After that, add two more `if` statements as follows:
+
+-   If the value of an element exceeds 16, print out `"This is ridiculous. I am outta here!"` and stop running the `for` loop.
+
+-   If the value of an element is lower than 5, print out `"This is too embrrasing!"` and move to the next iteration.
+
+```{r error=T}
+linkedin <- c(16, 9, 13, 5, 2, 17, 14)
+
+for (i in linkedin) {
+  print(i)
+  
+  if (i > 10) {
+    print("You're popular!")
+  } else {
+    print("Be more visible!")
+  }
+  
+  if (i > 16) {
+    print("This is ridiculous. I am outta here!")
+    break
+  }
+  
+  if (i < 5) {
+    print("This is too embarrassing!")
+    next
+  }
+}
+
+```
+
+## Question 2
+
+In this question, we will practice using nested `for` loops.
+
+We have a matrix `A` defined as below.
+
+```{r}
+A <- matrix(1:12, 3, 4)
+print(A)
+```
+
+Let's print out each element of the matrix `A`.
+That is, print out (1,1)th element, (1,2)th element, (1,3)th element, (1,4)th element, (2,1)th element, and so on, in this order.
+
+To do this, you need a `for` loop inside a `for` loop.
+
+-   The outer loop should loop over the rows, with loop index `i`.
+
+-   The inner loop should loop over the columns, with loop index `j`.
+
+-   Inside the inner loop, use `print()` function to print out the $(i,j)$th element of the matrix `A`.
+
+```{r error=T}
+
+for (i in 1:nrow(A)) {
+  for (j in 1:ncol(A)) {
+    print(A[i, j])
+  }
+}
+
+```
+
+## Question 3
+
+Let's use `mtcars` data set again.
+
+```{r}
+head(mtcars,3)
+```
+
+**(a)** We will calculate the mean, median, variance, standard deviation, and sum for each variable in `mtcars` and store them in a $11 \times 5$ matrix `B`.
+
+-   In the first column, we store a mean for each variable.
+-   In the second column, we store a median for each variable.
+-   In the third column, we store a variance for each variable.
+-   In the fourth column, we store a standard deviation for each variable.
+-   In the fifth column, we store a sum for each variable.
+
+That is,
+
+$$
+B = \left(\begin{array}{ccccc}
+\mbox{mean(mpg)} & \mbox{median(mpg)} & \mbox{var(mpg)} & \mbox{sd(mpg)} & \mbox{sum(mpg)} \\ 
+\mbox{mean(cyl)} & \mbox{median(cyl)} & \mbox{var(cyl)} & \mbox{sd(cyl)} & \mbox{sum(cyl)} \\
+\vdots & \vdots & \vdots & \vdots & \vdots \\
+\mbox{mean(carb)} & \mbox{median(carb)} & \mbox{var(carb)} & \mbox{sd(carb)} & \mbox{sum(carb)} \\
+\end{array} \right)
+$$
+
+Complete the following `for` loop.
+
+```{r error=T}
+# initialize
+B <- matrix(NA, ncol = 5, nrow = ncol(mtcars))
+
+for (i in 1:ncol(mtcars)) {
+  B[i, 1] <- mean(mtcars[, i])
+  B[i, 2] <- median(mtcars[, i])
+  B[i, 3] <- var(mtcars[, i])
+  B[i, 4] <- sd(mtcars[, i])
+  B[i, 5] <- sum(mtcars[, i])
+}
+
+print(B)
+
+```
+
+**Hint**:
+
+-   Calculate the mean, median, variance, standard deviation, and sum for the $i$th variable of `mtcars`.
+-   In R, we use `mean()`, `median()`, `var()`, `sd()`, and `sum()` to compute the mean, median, variance, standard deviation, and sum, respectively.
+-   Save those five values into the $(i,1)$th, $(i,2)$th, $(i,3)$th, $(i,4)$th, and $(i,5)$th elements of `B`, respectively.
+
+**(b)** For better display, set the column names of `B` as "mean", "median", "var", "sd", and "sum".
+
+```{r error=T}
+colnames(B) <- c("mean", "median", "var", "sd", "sum")
+print(B)
+```
+
+**(c)** For better display, set the row names of `B` as the variable names of `mtcars`.
+
+```{r error=T}
+rownames(B) <- colnames(mtcars)
+print(B)
+```
+
+**(d)** Using R code, extract the variance of `hp` from a matrix `B`.
+Don't use `var(mtcars$hp)`.
+
+```{r error=T}
+variance_of_hp <- B["hp", "var"]
+print(variance_of_hp)
+```
+
+## Question 4
+
+In this question, we will practice using `while` loops.
+
+If you create a `while` loop in an incorrect way, you may get an infinite loop.
+Then, you will be unable to generate an HTML output file.
+
+If it takes unreasonably long to knit your Rmd file, you may want to check if a condition in the `while` loop or the updating step is wrong.
+
+If you cannot fix the problem, please change `error=T` to `eval=F` in the R code chunk to avoid running an infinite loop.
+
+Consider a vehicle speed example.
+
+**(a)** `speed` shows the current speed and is initially set as 64.
+Complete the following `while` loop with the following characteristics:
+
+-   The condition of the `while` loop should check if `speed` is higher than 30.
+
+-   If `speed` is higher than 30, then print out `"Slow down"`, decrease the speed *by* 7, and assign this new value to `speed` again.
+
+-   If `speed` is lower than or equal to 30, stop running the `while` loop.
+
+```{r error=T}
+speed <- 64
+
+while (speed > 30) {
+  print("Slow down")
+  speed <- speed - 7
+}
+
+print(speed)
+```
+
+**(b)** In part (a), we checked whether `speed` is higher than 30 or not.
+Now we will update your code from part (a).
+
+Inside the body of the `while` loop, add the followings:
+
+-   If `speed` is higher than 48, then print out `"SLOW DOOOOOOWN!!!!!!"` and decrease `speed` by 11.
+
+-   If `speed` is lower than or equal to 48, then print out `"Slow down"` and decrease `speed` by 6.
+
+```{r error=T}
+speed <- 64
+
+while (speed > 30) {
+  print(paste("Your speed is", speed))
+  
+  if (speed > 48) {
+    print("SLOW DOOOOOOWN!!!!!!")
+    speed <- speed - 11
+  } else {
+    print("Slow down")
+    speed <- speed - 6
+  }
+}
+```
+
+**(c)** In this question, we set the initial value of `speed` as 88.
+(it is too fast!) Copy and paste your `while` loop from part (b).
+
+Let's add one more `if` statement now - any place you think would be appropriate.
+
+Inside the `while` loop, if `speed` is higher than 80, then we don't want to continue running the `while` loop anymore.
+(The driver is out of control! We give up.) Complete the following `while` loop.
+
+```{r error=T}
+speed <- 88
+
+while (speed > 30) {
+  if (speed > 80) {
+    print("The driver is out of control! We give up.")
+    break
+  }
+  
+  print(paste("Your speed is", speed))
+  
+  if (speed > 48) {
+    print("SLOW DOOOOOOWN!!!!!!")
+    speed <- speed - 11
+  } else {
+    print("Slow down")
+    speed <- speed - 6
+  }
+}
+```
+
+## Question 5
+
+In this question, we want to create a `while` loop to check whether a number is divisible by 8 or not.
+
+To check whether `a` is divisible by `b` or not, you can use `a %% b == 0` in R.
+
+Before running a `while` loop, let's study `%%` operator.
+
+**(a)** Using `%%` operator, check whether 6 is divisible by 3 or not.
+
+```{r error=T}
+6 %% 3 == 0
+```
+
+**(b)** Using `%%` operator, check whether 6 is divisible by 6 or not.
+
+```{r error=T}
+6 %% 6 == 0
+```
+
+**(c)** Using `%%` operator, check whether $2*3$ is divisible by 6 or not.
+Don't replace $2*3$ with $6$.
+Make sure that you have the same output as in part (b).
+
+```{r error=T}
+(2 * 3) %% 6 == 0
+```
+
+**(d)** Let's say `x=3`.
+Using `%%` operator, check whether `2*x` is divisible by 6 or not.
+
+```{r error=T}
+x <- 3
+(2 * x) %% 6 == 0
+```
+
+**(e)** Let's go back to the `while` loop.
+
+The initial value of `i` is 1.
+We consider the value of `i` from 1 to 100.
+However, the `while` loop may stop running before `i` reaches 100.
+
+We want to find the first value of `i` such that the triple of `i` is divisible by 8.
+
+Complete the `while` loop so that:
+
+-   `i` starts from 1 and increases by 1 at each iteration.
+
+-   it stops running if `i` is greater than 100.
+
+-   it stops running if the triple of `i` is divisible by 8.
+
+    -   Before stopping, it prints out the values of `i` and its triple by using `paste()` function. Use the following format: for example, if i=10, print out `"The value of i is 10 and its triple is 30"`.
+
+-   if the `while` loop doesn't stop until `i` reaches 100, then print out `"No triple of i is divisible by 8 for i=1, ... ,100"`.
+
+**Hint**: `paste()` function doesn't print out anything if used in a loop.
+See Question 4 part b for your reference.
+
+```{r error=T}
+i <- 1  # initial value
+
+while (i <= 100) {
+  triple_i = 3 * i
+  if (triple_i %% 8 == 0) {
+    print(paste("The value of i is", i, "and its triple is", triple_i))
+    break
+  }
+  i <- i + 1
+}
+
+if (i > 100) {
+  print("No triple of i is divisible by 8 for i=1, ..., 100")
+}
+
+```
+
+## Question 6
+
+Assume that the current stock price is 126.
+Tomorrow's stock price will be changed based on the today's price.
+Thus, we multiplied a random number generated from Uniform distribution (0.99, 1.01).\
+(This is just an assumption for HW, not reality!)
+
+In the R code below, we used a `repeat` loop to update a stock price everyday by multiplying a random number.
+
+Now assume that if the stock price is below 124, it is a good time to buy more stocks.
+Thus, while running the `repeat` loop, we will wait until the stock price goes below 124.
+
+-   If the stock price is higher than or equal to 124, we will do nothing and wait the next day.
+
+-   If the stock price is finally below 124, we will return `"Stock price is below 124! Buy it while it's cheap!"` and stop running the `repeat` loop.
+
+```{r}
+set.seed(1026)  # random number seed
+
+# Stock price
+stock_price <- 126
+
+repeat {
+  # New stock price
+  stock_price <- stock_price * runif(1, 0.99, 1.01)
+  print(stock_price)
+  
+  # Check
+  if(stock_price < 124) {
+    print("Stock price is below 124! Buy it while it's cheap!")
+    break
+  }
+}
+```
+
+Based on this R code, solve the following questions.
+
+**(a)** Let's say that the current stock price is 68.\
+In this question, we assume that a stock price decreases by 0.5% everyday, thus multiply 0.995 to get the stock price for tomorrow.
+By using this rule, update the stock price everyday.
+
+If the stock price is below 66, return `"Stock price is below 66! Buy it while it's cheap!"` and stop running the loop.
+
+```{r error=T}
+# Stock price
+stock_price <- 68
+count <- 0  # Counter for the number of times the stock price is printed
+
+repeat {
+  # New stock price
+  stock_price <- stock_price * 0.995
+  print(stock_price)
+  count <- count + 1  # Increment the counter
+  
+  # Check
+  if (stock_price < 66) {
+    print("Stock price is below 66! Buy it while it's cheap!")
+    break
+  }
+}
+print(count)
+```
+
+**(b)** In part (a), how many times the stock price was printed?
+
+**Answer**: The stock price was printed \_\_6\_\_ times.
+
+**(c)** Copy and paste your code from part (a).
+Move the statement `print(stock_price)` to after the `if` statement, but still inside the `repeat` loop.
+
+```{r error=T}
+# Stock price
+stock_price <- 68
+count_new <- 0  # Counter for the number of times the stock price is printed
+
+repeat {
+  # New stock price
+  stock_price <- stock_price * 0.995
+  
+  # Check
+  if (stock_price < 66) {
+    print("Stock price is below 66! Buy it while it's cheap!")
+    break
+  }
+  
+  print(stock_price)
+  count_new <- count_new + 1  # Increment the counter
+}
+print(count_new)
+```
+
+**(d)** In part (c), how many times the stock price was printed?
+
+**Answer**: The stock price was printed \_\_\_5\_ times.
+
+Why do we have a different number from that in part (b)?
+You don't need to write your answer here.
+Just think about the reason.
+
+## Question 7
+
+**(a)** Using a `for` loop, calculate $1+2+\cdots+x$ when $x$ is given.
+Complete the following R code and then print out your output.
+Do not use `sum()` or `apply()` function.
+
+```{r error=T}
+x <- 10
+sum_x <- 0  # Initialize the sum to 0
+
+for (i in 1:x) {
+  sum_x <- sum_x + i
+}
+
+print(sum_x)
+
+```
+
+**(b)** Create a function to calculate $1+2+\cdots+x$ for any positive integer `x`.
+Do not use `sum()` or `apply()` function.
+
+```{r error=T}
+Q7 <- function(x) {
+  if (x <= 0 || floor(x) != x) {
+    return (NA)
+  }
+  
+  sum_x <- 0  # Initialize the sum to 0
+  for (i in 1:x) {
+    sum_x <- sum_x + i
+  }
+  return(sum_x)
+}
+print(Q7(10))  # Should return "x must be a positive integer"
+
+```
+
+**(c)** In part (b), we didn't check whether `x` is a positive integer or not.
+Add `if`-`else` or `if` statements to check whether `x` is a positive integer or not.
+If `x` is not a positive integer, return `"x must be a positive integer"`.
+
+Copy and paste your R code from part (b) and modify it.
+
+```{r error=T}
+Q7 <- function(x) {
+  # Check if x is a positive integer
+  if (x <= 0 || floor(x) != x) {
+    return("x must be a positive integer")
+  }
+  
+  sum_x <- 0  # Initialize the sum to 0
+  for (i in 1:x) {
+    sum_x <- sum_x + i
+  }
+  return(sum_x)
+}
+
+# check if your function is correct
+Q7(5)
+Q7(-5) 
+Q7(2.3)
+Q7(-2.3)
+```
+
+## Question 8
+
+Create a function named `pwr` as follows:
+
+-   It raises a number to any power (that is, $x^y$).
+
+-   Make the default raise the input number(s) to the power of 2.
+
+-   To check if it works fine, calculate $3^5$ using your `pwr()` function.
+
+```{r error=T}
+pwr <- function(x, y = 2) {
+  return(x^y)
+}
+
+print(pwr(3, 5)) 
+```
+
+## Question 9
+
+A probability density function for a normal distribution with mean $\mu$ and standard deviation $\sigma$ is $$
+\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\big(\frac{x-\mu}{\sigma}\big)^2}.
+$$ For the standard normal distribution, it is $$
+f(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2}
+$$ since $\mu=0$ and $\sigma=1$.
+
+**(a)** Create a function named `mynormal` to calculate the value of $f(x)$ for any $x$.
+Do not use `dnorm()` function.
+
+```{r error=T}
+mynormal <- function(x) {
+  f_x <- (1 / sqrt(2 * pi)) * exp(-0.5 * x^2)
+  return(f_x)
+}
+```
+
+**(b)** Using `mynormal()` function defined in part (a), calculate the value of $f(3)$.
+Is it 0.004431848?
+
+```{r error=T}
+mynormal(3)
+```
+
+## Question 10
+
+When we have a sample data $x_1,x_2,\ldots,x_n$, a sample variance is defined by $$
+\frac{1}{n-1}\sum_{i=1}^n (x_i-\overline{x})^2,
+$$ where $\overline{x} = \displaystyle\frac{1}{n}\sum_{i=1}^n x_i$ is a sample mean and $n$ is a sample size.
+
+**(a)** There is a built-in function `var()` in R to calculate this quantity.
+Using two `for` loops, create your own function `variance()` to calculate a sample variance.
+
+-   The first `for` loop is to calculate a sample mean.
+-   The second `for` loop is to calculate the remaining part using the sample mean obtained from the first `for` loop.
+-   You can use `length()` function.
+-   But, do not use `mean()`, `sum()`, or `apply()` function.
+-   Assume that a sample data is stored in `x` as a vector. Thus, your input must be a vector.
+
+```{r error=T}
+variance <- function(x) {
+  n <- length(x)
+  
+  sample_mean <- 0
+  for (i in x) {
+    sample_mean <- sample_mean + i
+  }
+  sample_mean <- sample_mean / n
+  
+  sample_variance <- 0
+  for (i in x) {
+    sample_variance <- sample_variance + (i - sample_mean)^2
+  }
+  sample_variance <- sample_variance / (n - 1)
+  
+  return(sample_variance)
+}
+
+```
+
+**(b)** Let's check if your function works.
+A sample data `x` is given below.
+Calculate the sample variance of `x` using `variance()` function defined in part (a).
+The correct answer is 4.266667.
+
+```{r error=T}
+x <- c(5, 2, 6, 2, 7, 4)
+variance(x)
+```
+
+**(c)** Let's redo part (a) without using `for` loops.
+In this question, you are allowed to use `mean()`, `sum()`, and `length()` functions.
+However, do not use any function in `apply` family.
+
+**Hint**: To calculate $\sum_{i=1}^n x_i^2$, you can simply use `sum(x^2)` for a vector `x`.
+
+```{r error=T}
+variance_no_loop <- function(x) {
+  n <- length(x)
+  sample_mean <- mean(x)
+  
+  sample_variance <- sum((x - sample_mean)^2) / (n - 1)
+  
+  return(sample_variance)
+}
+```
+
+**(d)** Let's check if your function defined in part (c) works.
+A sample data `x` is given below.
+Calculate the sample variance of `x` using `variance()` function defined in part (c).
+The correct answer is 4.266667.
+
+```{r error=T}
+x <- c(5, 2, 6, 2, 7, 4)
+variance_no_loop(x)
+```
+
+## Question 11
+
+Let $h(x,n) = 1+x+x^2+\cdots+x^n = \sum_{i=0}^n x^i$.
+
+**(a)** Create a function `h()` to calculate $h(x,n)$ using a `for` loop.
+Do not use `sum()` function.
+Note that $i$ starts from $0$.
+
+```{r error=T}
+h <- function(x, n) {
+  sum_h <- 0  # Initialize with 0
+  
+  for (i in 0:n) {
+    sum_h <- sum_h + x^i
+  }
+  
+  return(sum_h)
+}
+```
+
+**(b)** Using `h()` function defined in part (a), calculate $1+2+2^2+\cdots+2^5$.
+The correct answer is 63.
+
+```{r error=T}
+h(2, 5)
+```
+
+## Question 12
+
+When we have a sample data $X_1,X_2,\ldots,X_n$, a geometric mean is defined by $$
+\Big(\prod_{i=1}^n X_i\Big)^{1/n}
+$$
+
+**(a)** Create a function `geometric()` to calculate a geometric mean.
+Assume that a sample data is stored in `x` as a vector.
+Fill in the blanks below.
+
+-   From the `for` loop, we calculate $\prod_{i=1}^n X_i$.
+-   After the `for` loop, we calculate $\Big(\prod_{i=1}^n X_i\Big)^{1/n}$.
+
+```{r error=T}
+geometric <- function(x) {
+  temp <- 1  # Initialize to 1 because we are multiplying
+  
+  for (i in 1:length(x)) {  
+    temp <- temp * x[i]
+  }
+  
+  final <- temp^(1 / length(x))  
+  return(final)
+}
+
+```
+
+**(b)** Let's check if your function works.
+A sample data `x` is given below.
+Calculate the geometric mean of `x` using `geometric()` function defined in part (a).
+The correct answer is 3.870109.
+
+```{r error=T}
+x <- c(5, 2, 6, 2, 7, 4)
+geometric(x)
+```
+
+## Question 13
+
+The standard form of a quadratic equation is $$
+ax^2 + bx + c =0,
+$$ where $a$, $b$, and $c$ are known values and $a\neq 0$.
+
+The quadratic formula is: $$
+x = \frac{-b\pm \sqrt{b^2-4ac}}{2a}
+$$
+
+When the discriminant $b^2-4ac$ is
+
+-   positive, there are two real solutions.
+
+-   zero, there is one real solution.
+
+-   negative, there are two complex solutions.
+
+**(a)** Let's create a function `quadratic()` to solve a quadratic equation as follows:
+
+-   If `a` is zero, return `"This is not a quadratic equation"` and do not calculate anything.
+
+-   If the discriminant is positive, return two solutions.
+
+-   If the discriminant is zero, return one real solution.
+    The solution is simply $x=\frac{-b}{2a}$.
+    Thus, you don't need to calculate the quadratic formula above.
+
+-   If the discriminant is negative, do not calculate the quadratic formula but return `"It's complex!"`.
+
+```{r error=T}
+quadratic <- function(a, b, c) {
+  if (a == 0) {
+    return("This is not a quadratic equation")
+  }
+  
+  discriminant <- b^2 - 4 * a * c
+  
+  if (discriminant > 0) {
+    x1 <- (-b + sqrt(discriminant)) / (2 * a)
+    x2 <- (-b - sqrt(discriminant)) / (2 * a)
+    return(c(x1, x2))
+  } else if (discriminant == 0) {
+    x <- -b / (2 * a)
+    return(x)
+  } else {
+    return("It's complex!")
+  }
+}
+
+```
+
+**(b)** From now on, we will check if your function is correct.
+
+Using `quadratic()` function defined in part (a), solve $x^2 - 3x + 2 = 0$.
+Your output must be two positive values.
+
+```{r error=T}
+quadratic(1, -3, 2)
+```
+
+**(c)** Using `quadratic()` function defined in part (a), solve $2x^2 + 3x + 1 = 0$.
+Your output must be two negative values.
+
+```{r error=T}
+quadratic(2, 3, 1)
+```
+
+**(d)** Using `quadratic()` function defined in part (a), solve $x + 2 = 0$.
+
+```{r error=T}
+quadratic(0, 1, 2)
+```
+
+**(e)** Using `quadratic()` function defined in part (a), solve $4x^2 - 4x + 1 = 0$.
+Your output must be one real value.
+
+```{r error=T}
+quadratic(4, -4, 1)
+```
+
+**(f)** Using `quadratic()` function defined in part (a), solve $2x^2 + 3x + 3 = 0$.
+
+```{r error=T}
+quadratic(2, 3, 3)
+```
+
+## Question 14
+
+Suppose that $X_1, \ldots, X_n$ is a sample from a normal distribution having unknown parameters $\mu$ and $\sigma^2$.
+Let's perform a hypothesis test for a population variance $\sigma^2$.\
+Unfortunately, there is no built-in function for this test in R.
+
+In this example,
+
+-   Null hypothesis $H_0: \sigma^2 = \sigma_0^2$
+
+-   Alternative hypothesis $H_1: \sigma^2 > \sigma_0^2$
+
+-   Test statistic: $\displaystyle\frac{(n-1)S^2}{\sigma_0^2}$
+
+-   If a $p$-value is less than $\alpha$, we reject $H_0$.
+
+**(a)** Create a function `mytest()` to perform a hypothesis test for a population variance.
+Similar to z-test in lecture notes, fill in the blanks below.
+
+In this function,
+
+-   `x` is a data vector
+
+-   `sigma02` is $\sigma_0^2$ which is the value in the null hypothesis
+
+-   $S^2$ is a sample variance and can be calculated by `var(x)`
+
+-   $\alpha$ is a significance level
+
+-   A $p$-value is already calculated below.
+    You don't need to modify it.
+
+```{r error=T}
+mytest <- function(x, sigma02, alpha){        # input: x, sigma02, alpha
+  
+  H0 <- paste("H0: sigma^2 =", sigma02)        # null hypothesis
+  H1 <- paste("H1: sigma^2 >", sigma02)        # alternative hypothesis
+  
+  n <- length(x) 
+  chi2 <- chi2 <- (n - 1) * var(x) / sigma02              # test statistic
+  
+  p <- pchisq(chi2, n-1, lower.tail=F)        # p-value
+  
+  if (p < alpha) {                              # check if p-value is less than alpha?
+    result <- "Reject the null hypothesis"
+  } else{
+    result <- "Fail to reject the null hypothesis"
+  }
+  
+  # return
+  
+  list(hypotheses = c(H0,H1),                 # hypotheses
+       test.statistic = chi2,              # test statistic
+       p.value = p,                     # p-value
+       test.result = result)                # show result of hypothesis test
+}
+```
+
+**(b)** Using `mytest()` function defined in part (a), perform a hypothesis test for a population variance.
+
+-   The data `x` is given below.
+
+-   The null and alternative hypotheses are $H_0: \sigma^2 = 2$ and $H_1: \sigma^2 > 2$.
+
+-   Use $\alpha=0.05$.
+
+```{r error=T}
+x <- c(61.1, 58.2, 62.3, 64.0, 59.7, 66.2, 57.8, 61.4)
+alpha <- 0.05
+sigma02 <- 2
+
+result_test <- mytest(x, sigma02, alpha)
+print(result_test)
+```

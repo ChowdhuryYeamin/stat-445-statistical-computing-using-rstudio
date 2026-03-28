@@ -1,0 +1,207 @@
+---
+title: "Exam 2"
+output: html_document
+---
+
+
+## Question 1
+
+
+If you have an infinite loop, please change `error=T` to `eval=F` in the R code chunk to generate an HTML file.
+
+
+__(a)__
+
+
+```{r error=T}
+
+myprime <- function(x) {
+  if(!is.numeric(x) || length(x) != 1 || x %% 1 != 0 || x <= 1) {
+    print("x must be an integer greater than one")
+    return(x)
+  }else{
+
+  for(temp in 2:(x-1)) {
+    if(x %% temp == 0) {
+      print("x is not a prime number")
+      return(x)
+    }
+  }
+  
+  print("x is a prime number")
+  return(x)
+  }
+}
+
+myprime(37)
+myprime(10)
+myprime(0)
+myprime(-2)
+myprime(2.5)
+myprime(1)
+myprime(2)
+myprime("2")
+myprime(c(10,20))
+```
+
+
+__(b)__
+
+
+```{r error=T}
+
+myprime <- function(x) {
+  if(!is.numeric(x) || length(x) != 1 || x %% 1 != 0 || x <= 1) {
+    print("x must be an integer greater than one")
+    return(x)
+  }else{
+
+  temp <- 2
+  while(temp < x) {
+    if(x %% temp == 0) {
+      print("x is not a prime number")
+      return(x)
+    }
+    temp <- temp + 1
+  }
+  
+  print("x is a prime number")
+  return(x)
+  }
+}
+
+
+myprime(37)
+myprime(10)
+myprime(0)
+myprime(-2)
+myprime(2.5)
+myprime(1)
+myprime(2)
+myprime("2")
+myprime(c(10,20))
+```
+
+
+## Question 2
+
+
+__(a)__
+
+
+```{r error=T}
+state <- read.table("/Users/yaminayon/Downloads/exam2_data-2.txt", header = TRUE, sep = "\t")
+head(state)
+state
+```
+
+
+__(b)__
+
+
+```{r error=T}
+sum(state$Region == "Northeast")
+
+```
+
+
+__(c)__
+
+
+```{r error=T}
+mean(state$Income[state$Region == "Northeast"])
+state[state$Region == "Northeast",]
+```
+
+
+__(d)__
+
+
+```{r error=T}
+state_by_income <- state[order(state$Income, decreasing = TRUE), ]
+state_by_income
+```
+
+
+__(e)__
+
+
+```{r error=T}
+nevada_index <- which(order(state$HS.Grad) == which(state$Name == "Nevada"))
+paste("Nevada has the", nevada_index, "th lowest percent of population with high school degrees.")
+```
+
+
+__(f)__
+
+
+```{r error=T}
+state$high.income <- ifelse(state$Income > 5000, "High", "Low")
+state
+```
+
+
+__(g)__
+
+
+```{r error=T}
+long.life <- subset(state, Life.Exp > 72, select = c(Name, Life.Exp))
+long.life
+```
+
+
+__(h)__
+
+
+```{r error=T}
+north.east.south <- subset(state, Region %in% c("Northeast", "South"))
+north.east.south
+```
+
+
+## Question 3
+
+
+__(a)__
+
+
+```{r error=T}
+skewness <- function(x) {
+  n <- length(x)
+  m <- mean(x)
+  s <- sd(x)
+  su <- 0
+  for(i in 1:n) {
+    su <- su + ((x[i] - m) / s)^3
+  }
+  
+  skewness_value <- (n / ((n - 1) * (n - 2))) * su
+  
+  return(skewness_value)
+}
+
+```
+
+
+__(b)__
+
+
+```{r error=T}
+x <- c(0.56, -0.31, 0.57, 0.47, -0.56, 0.68, -0.22, 0.53, -0.49, -0.56, 
+       1.38, 0.01, 0.13, 0.57, -0.66, -0.24, 1.07, 0.41, -0.01, 0.16)
+skewness(x)
+```
+
+
+## Question 4
+
+
+```{r error=T}
+mydata <- list(x1=seq(-4,4,length=6), x2=matrix(-3:2,2,3))
+mydata
+mydata[[1]]
+mydata$x1
+mydata[["x1"]]
+```
+
+

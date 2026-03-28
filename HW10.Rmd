@@ -1,0 +1,408 @@
+---
+title: "Homework #10"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+The following R chunk is to reduce the size of plots.
+Please do not remove this chunk.
+
+```{r}
+knitr::opts_chunk$set(warning = F, message = F, out.width = '50%') 
+```
+
+## Question 1
+
+Find the following values.
+
+**(a)** $\chi_{7,0.025}^2$.
+
+```{r error=T}
+qchisq(0.025, 7, lower.tail = FALSE)
+```
+
+**(b)** $\chi_{7,0.975}^2$.
+
+```{r error=T}
+qchisq(0.975, 7, lower.tail = FALSE)
+```
+
+**(c)** $\chi_{9,0.05}^2$.
+
+```{r error=T}
+qchisq(0.05, 9, lower.tail = FALSE)
+```
+
+**(d)** $\chi_{9,0.95}^2$.
+
+```{r error=T}
+qchisq(0.95, 9, lower.tail = FALSE)
+```
+
+**(e)** $t_{7,0.025}$.
+
+```{r error=T}
+qt(0.025, 7, lower.tail = FALSE)
+```
+
+**(f)** $t_{7,0.05}$.
+
+```{r error=T}
+qt(0.05, 7, lower.tail = FALSE)
+```
+
+**(g)** $F_{7,12, 0.025}$.
+
+```{r error=T}
+qf(0.025, 7, 12, lower.tail = FALSE)
+```
+
+**(h)** $F_{7,12, 0.05}$.
+
+```{r error=T}
+qf(0.05, 7, 12, lower.tail = FALSE)
+```
+
+**(i)** $F_{7,12, 0.975}$.
+
+```{r error=T}
+qf(0.975, 7, 12, lower.tail = FALSE)
+```
+
+**(j)** $F_{7,12, 0.95}$.
+
+```{r error=T}
+qf(0.95, 7, 12, lower.tail = FALSE)
+```
+
+**(k)** $\displaystyle\frac{1}{F_{12,7, 0.025}}$.
+
+```{r error=T}
+1/qf(0.025, 7, 12, lower.tail = FALSE)
+```
+
+Is it the same as part (i)?
+
+**Answer**) No, they are different
+
+## Question 2
+
+Assume that an exam score follows the uniform distribution over (0,100).
+
+**(a)** Let's calculate the empirical proportion of students whose score is higher than or equal to 70.
+
+From the Uniform distribution, generate 1,000 exam scores randomly.
+Save those numbers to `exam`.
+(Please do not print out those numbers)
+
+```{r error=T}
+set.seed(2023)
+exam <- sample(0:100, 1000, replace = TRUE)
+print(exam)
+```
+
+**(b)** Using `exam`, calculate the proportion of students whose score is higher than or equal to 70.
+
+```{r error=T}
+mean(exam >= 70)
+```
+
+**(c)** Let's calculate an empirical average.
+Using `exam`, calculate the mean of exam scores.
+
+```{r error=T}
+mean(exam)
+```
+
+A theoretical mean is 50.
+Have you got a similar number?
+
+**(d)** Let's calculate $E\Big(\displaystyle\frac{1}{X}\Big)$ empirically.
+
+Using `exam` generated in part (a), define 1/`exam` as `exam2`.
+Then, calculate the mean of `exam2`.
+This is an empirical value for $E\Big(\displaystyle\frac{1}{X}\Big)$.
+Is it the same as a reciprocal of the mean of `exam`?
+(correct answer is NO)
+
+```{r error=T}
+exam2 <- 1/exam
+exam2[is.infinite(exam2)] <- 0
+mean(exam2)
+
+```
+
+We know that $E\Big(\displaystyle\frac{1}{X}\Big) \neq \frac{1}{E(X)}$ in general.
+We have shown this fact empirically in this question.
+
+## Question 3
+
+Ten percent of the components manufactured by a certain process are defective.
+A component is chosen at random.
+Let X = 1 if the component is defective, and X = 0 otherwise.
+
+Randomly choose twenty components by using `sample()` function and show whether they are defective or not (that is, whether the value of X is 1 or 0).
+Your output must be a vector whose elements are either 1 or 0.
+
+```{r error=T}
+set.seed(2023)
+prob_defective <- 0.1
+sample(c(1, 0), 20, replace = TRUE, prob = c(prob_defective, 1 - prob_defective))
+
+```
+
+## Question 4
+
+Alkaptonuria is a genetic disease that results in the lack of an enzyme necessary to break downhomogentisic acid.
+Some people are carriers of alkaptonuria, which means that they do not have the disease themselves, but they can potentially transmit it to their offspring.
+
+According to the laws of genetic inheritance, an offspring both of whose parents are carriers of alkaptonuria has probability 0.25 of being unaffected, 0.5 of being a carrier, and 0.25 of having the disease.
+
+Using `sample()` function, randomly choose 10 offspring of carriers of alkaptonuria and show whether they are unaffected, a carrier, or have the disease.
+
+```{r error=T}
+states <- c("unaffected", "carrier", "disease")
+probabilities <- c(0.25, 0.5, 0.25)
+
+sample(states, 10, replace = TRUE, prob = probabilities)
+
+```
+
+## Question 5
+
+Ten dice are rolled.
+
+**(a)** Show those ten outcomes.
+
+```{r error=T}
+outcomes <- sample(1:6, 10, replace = TRUE)
+print(outcomes)
+```
+
+**(b)** Calculate the average of those ten outcomes.
+
+```{r error=T}
+mean(outcomes)
+```
+
+## Question 6
+
+In this question, we will generate random numbers from a specific distribution and compute the sample mean and variance.
+In addition, we will draw a histogram to see the distribution pattern.
+
+As an example, we generate 1000 random numbers from a standard normal distribution, find the sample mean and variance of those random numbers, and then draw a histogram as below.
+
+```{r error=T}
+set.seed(123)
+myrandom <- rnorm(1000)           # 1000 random numbers from N(0,1)
+c(mean(myrandom), var(myrandom))  # mean and variance
+hist(myrandom)                    # histogram
+```
+
+Note that you should *NOT* generate *new* random numbers each time when calculating the mean and variance and drawing a histogram.
+You should use the same random numbers you generated.
+
+Let's try to use other distributions.
+
+**(a)** To set a random seed, use the last three digits of your student ID.
+
+set.seed(688)
+
+```{r error=T}
+set.seed(688) 
+```
+
+**(b)** Generate 1000 random numbers from a chi-squared distribution with 5 degrees of freedom, find the mean and variance of the random numbers, and then draw a histogram.
+
+```{r error=T}
+set.seed(688) 
+random_chi_squared <- rchisq(1000, df = 5)
+mean_variance_chi_squared <- c(mean(random_chi_squared), var(random_chi_squared))
+hist(random_chi_squared)
+print(mean_variance_chi_squared)
+```
+
+**(c)** Generate 1000 random numbers from a t-distribution with 5 degrees of freedom, find the mean and variance of the random numbers, and then draw a histogram.
+
+```{r error=T}
+set.seed(688) 
+random_t <- rt(1000, df = 5)
+mean_variance_t <- c(mean(random_t), var(random_t))
+hist(random_t)
+print(mean_variance_t)
+```
+
+**(d)** Generate 1000 random numbers from an F-distribution with 1 and infinity degrees of freedom, find the mean and variance of the random numbers, and then draw a histogram.
+
+```{r error=T}
+set.seed(688) 
+random_f <- rf(1000, df1 = 1, df2 = 10000)
+mean_variance_f <- c(mean(random_f), var(random_f))
+hist(random_f)
+print(mean_variance_f)
+```
+
+**(e)** Generate 1000 random numbers from an exponential distribution with mean 2, find the mean and variance of the random numbers, and then draw a histogram.
+
+```{r error=T}
+set.seed(688) 
+random_exponential <- rexp(1000, rate = 0.5)
+mean_variance_exponential <- c(mean(random_exponential), var(random_exponential))
+hist(random_exponential)
+print(mean_variance_exponential)
+```
+
+**(f)** Generate 1000 random numbers from a uniform distribution on the interval (0,1), find the mean and variance of the random numbers, and then draw a histogram.
+
+```{r error=T}
+set.seed(688) 
+random_uniform <- runif(1000, min = 0, max = 1)
+mean_variance_uniform <- c(mean(random_uniform), var(random_uniform))
+hist(random_uniform)
+print(mean_variance_uniform)
+```
+
+**(g)** A QQ (quantile-quantile) plot is a type of scatter plot used to compare the distribution of two groups or to compare a sample with a reference distribution.
+
+For example, you may draw a QQ plot to compare your data with a normal distribution.
+
+When plotting a single sample against a reference distribution, theoretical quantiles are used for one coordinate.
+R normally puts the theoretical quantiles on the X-axis and the data on the Y-axis.
+
+When the distribution of X and Y match, the points in the QQ plot will lie near the line $y=x$.
+On the other hand, if the two distributions are not the same, we will see systematic patterns in the QQ plot.
+
+In R, we can use `qqnorm()` function to compare your data with a normal distribution.
+To add a straight line on it, we can use `qqline()` function.
+
+Using the random numbers generated in part (f), draw a normal QQ plot and discuss whether your data follows a normal distribution or not.
+
+```{r error=T}
+qqnorm(random_uniform)
+qqline(random_uniform)
+
+```
+
+**Answer**) As the tails seems to go off from the line, this distrivbution would be differing from the normal distribution
+
+## Question 7
+
+In the R package `MASS`, there is a data frame named `mammals`.
+
+```{r}
+library(MASS)  # call package
+head(mammals)
+```
+
+This data set has average body and brain weights for 62 species of land mammals.
+
+**(a)** Find the number of observations ($n$).
+
+```{r error=T}
+n <- nrow(mammals)
+print(n)
+```
+
+**(b)** Using only one `apply()` function, find the mean for body and brain weights, respectively.
+
+```{r error=T}
+mean_weights <- apply(mammals, 2, mean)
+print(mean_weights)
+```
+
+**(c)** Using only one `apply()` function, find the median for body and brain weights, respectively.
+
+```{r error=T}
+median_weights <- apply(mammals, 2, median)
+print(median_weights)
+```
+
+**(d)** Using only one `apply()` function, find the minimum and maximum for body and brain weights, respectively.
+
+```{r error=T}
+min_max_weights <- apply(mammals, 2, function(x) c(min = min(x), max = max(x)))
+print(min_max_weights)
+```
+
+**(e)** Using only one `apply()` function, find the variance for body and brain weights, respectively.
+
+```{r error=T}
+variance_weights <- apply(mammals, 2, var)
+print(variance_weights)
+```
+
+**(f)** Using only one `apply()` function, find the standard deviation for body and brain weights, respectively.
+
+```{r error=T}
+sd_weights <- apply(mammals, 2, sd)
+print(sd_weights)
+```
+
+**(g)** Using only one `apply()` function, find the five number summaries for body and brain weights, respectively.
+
+```{r error=T}
+five_num_summaries <- apply(mammals, 2, function(x) fivenum(x))
+print(five_num_summaries)
+```
+
+**(h)** To measure the center of the data, we usually compute a mean.
+To measure the spread of the data, we usually compute a variance.
+However, these two measures are highly influenced by outliers.
+
+To avoid the influence of outliers, we may use a median as a measure of center.
+In the same way, we may use a median absolute deviation (MAD) as a measure of spread to avoid the influence of outliers.
+
+For a data set $X_i$ ($i=1,2,\ldots,n$), we first calculate the deviation from the median.
+That is, $X_i-\widetilde X$, where $\widetilde{X}$ is the median.
+
+Then, we calculate their absolute value $|X_i-\widetilde X|$.
+
+Finally we calculate their median.
+Thus, we have the MAD defined as $$
+MAD = median(|X_i-\widetilde X|)
+$$
+
+Create a function to compute an MAD.
+Your input must be a vector.
+In this question, you should NOT use a built-in function `mad()`.
+
+```{r error=T}
+MAD <- function(x) {
+  median(abs(x - median(x)))
+}
+```
+
+**Hint**: in HW 8, when we calculated $\displaystyle\frac{1}{n-1}\sum_{i=1}^n (X_i-\overline{X})^2$, we didn't need to use a `for` loop.
+We simply used `1/(length(x)-1)*sum((x-mean(x))^2)`.
+For MAD, you don't need to use a loop either.
+
+To check if your function works okay, we use `x` defined below.
+Your output must be 0.6001088.
+If not, your function is wrong.
+
+```{r error=T}
+set.seed(123)
+x <- rnorm(100)
+MAD(x)
+```
+
+**(i)** Using only one `apply()` function and your own `MAD()` function, find the MAD for body and brain weights, respectively.
+
+```{r error=T}
+apply(mammals, 2, MAD)
+```
+
+**(j)** Actually, there is a built-in function `mad()` in R.
+However, it uses a different version of MAD.
+Thus, to find our MAD, we should set an argument `constant` as 1.
+
+`mad(x, center = median(x), constant = 1.4826, na.rm = FALSE, low = FALSE, high = FALSE)`
+
+Using `mad()` and `apply()` functions, find the MAD for body and brain weights, respectively.
+
+```{r error=T}
+apply(mammals, 2, function(x) mad(x, constant = 1))
+```

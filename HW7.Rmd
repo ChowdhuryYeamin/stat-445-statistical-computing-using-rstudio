@@ -1,0 +1,493 @@
+---
+title: "Homework #7"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+## Question 1
+
+A famous `iris` data set gives the measurements in centimeters of the variables sepal length and width and petal length and width, respectively, for 50 flowers from each of 3 species of iris.
+
+```{r error=T}
+head(iris)
+```
+
+**(a)** Find what kind of species of iris we have in this data set.
+(Do not print out all observations)
+
+```{r error=T}
+unique(iris$Species)
+```
+
+**(b)** Using `with()` function, choose the values of petal length of iris *setosa* with sepal length greater than 5.
+Complete the following R code.
+
+```{r error=T}
+iris2 <- with(iris, Petal.Length[Species == "setosa" & Sepal.Length > 5])
+print(iris2)
+```
+
+**(c)** We can choose Iris *Setosa* and *Virginica* by using `subset()` function as below:
+
+```{r eval=F}
+subset(iris, Species=="setosa"|Species=="virginica")
+```
+
+Let's try another way.
+Instead of `==` and `|` operators in the second argument, we can use `%in%` operator.
+That is, check if `Species` is either `setosa` or `virginica` by using `%in%` operator in the second argument of `subset()` function.
+
+```{r error=T}
+myiris <-  subset(iris, Species %in% c("setosa", "virginica"))
+head(myiris)
+```
+
+## Question 2
+
+In `HW7_1.csv` file, we have two variables, `Name` and `Gender`, for **senior** students.
+In `HW7_2.csv` file, we have two variables, `Name` and `Minor`, for **computer science** major students.
+
+**(a)** Read these two data files and save them as `senior` and `cs`, respectively.
+
+```{r error=T}
+senior <- read.csv("HW7_1.csv")
+head(senior)
+cs <- read.csv("HW7_2.csv")
+head(cs)
+```
+
+**(b)** For each senior student, use `%in%` operator to check whether they major in computer science or not.
+Thus, your output must be a logical-valued vector.
+
+```{r error=T}
+senior$Name %in% cs$Name
+```
+
+**(c)** For each student in the computer science program, use `%in%` operator to check whether they are a senior student or not.
+Thus, your output must be a logical-valued vector.
+
+```{r error=T}
+cs$Name %in% senior$Name
+```
+
+**(d)** If a student name in `senior` also appears in `cs`, find its row position in `cs`.
+Use `match()` function.
+Your output might have some `NA`'s.
+Please remove missing values from your output.
+
+Since you need to check all senior students, your output must be a vector.
+
+```{r error=T}
+partd <- match(senior$Name, cs$Name)
+partd <- partd[!is.na(partd)]
+print(partd)
+```
+
+**(e)** If a student name in `senior` also appears in `cs`, find their minor.
+
+Since you need to check all senior students, your output must be a vector.
+You may use your code from part (d).
+Your output might have some `NA`'s.
+It means that the student doesn't have a minor.
+Please do *not* delete these `NA`'s.
+
+```{r error=T}
+cs$Minor[match(senior$Name, cs$Name)]
+```
+
+**(f)** Using your code in part (e), count the frequency of each minor using `table()` function.
+
+```{r error=T}
+senior_minors <- cs$Minor[match(senior$Name, cs$Name)]
+print(senior_minors)
+```
+
+**(g)** From part (f), you might notice that `NA`'s were not included in the output.
+The fact that a student does not have a minor might be useful information.
+Let's include `NA` as one of categories of minors.
+To do so, add `useNA="ifany"` into `table()` function.
+
+```{r error=T}
+table(senior_minors, useNA="ifany")
+```
+
+**(h)** Now we want to get more information about senior students in computer science program.
+Find how many male and female senior students we have in the computer science program.
+Use either `match()` function or `%in%` operator.
+
+```{r error=T}
+table(senior$Gender[senior$Name %in% cs$Name])
+```
+
+## Question 3
+
+In this question, let's play with a *list*.
+
+**(a)** Create a list `mylist` that contains, `x1`, `x2`, `x3`, and `x4`, in this order.
+
+-   `x1`: a sequence of 20 evenly spaced numbers between $-4$ and $4$.
+
+-   `x2`: a $3\times 3$ matrix with logical values as follows:
+
+$$
+\left(\begin{array}{rrr}
+F & T & T \\ T & F & T \\ T & F & F
+\end{array} \right)
+$$
+
+-   `x3`: a character vector with the two strings `"Stat 445"` and `"Math 645"`.
+
+-   `x4`: an ordered factor vector containing the observations `c("LOW", "MED", "LOW", "MED", "MED", "HIGH")`.
+    The levels have a magnitude order with `"LOW"` \< `"MED"` \< `"HIGH"`.
+
+```{r error=T}
+x1 <- seq(-4, 4, length.out = 20)
+x2 <- matrix(c(FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, FALSE), nrow = 3, byrow = TRUE)
+x3 <- c("Stat 445", "Math 645")
+x4 <- factor(c("LOW", "MED", "LOW", "MED", "MED", "HIGH"), levels = c("LOW", "MED", "HIGH"), ordered = TRUE)
+mylist <- list(x1 = x1, x2 = x2, x3 = x3, x4 = x4)
+print(mylist)
+rm(list = c("x1", "x2", "x3", "x4"))
+```
+
+**(b)** Find all values from `x1` that are greater than 1.
+
+```{r error=T}
+mylist$x1[mylist$x1 > 1]
+```
+
+**(c)** Extract the second row of the first and third columns of `x2`.
+Your output must be a vector.
+Don't extract each element separately.
+
+```{r error=T}
+mylist$x2[2, c(1, 3)]
+```
+
+**(d)** Change the second element of `x3` to `"Stat 645"`.
+
+```{r error=T}
+mylist$x3[2] <- "Stat 645"
+```
+
+**(e)** Using `which()` function, determine the indices of elements of `x4` with `"MED"` level.
+
+```{r error=T}
+which(mylist$x4 == "MED")
+```
+
+## Question 4
+
+In this question, we will practice using `if`-`else` statements.
+
+**(a)** We define the current stock price of Microsoft as `micr`.
+In this question, we assume that it is 48.55.
+
+Fill in the `if` statement that first tests if `micr` is lower than 55, and if it is, then prints `"Buy"`.
+
+```{r error=T}
+micr <- 48.55
+micr <- 48.55
+
+if (micr < 55) {
+  print("Buy")
+}
+```
+
+**(b)** Extend part (a) by adding an `else` statement that prints `"Do nothing!"`.
+
+```{r error=T}
+micr <- 57.44
+
+if (micr < 55) {
+  print("Buy")
+} else {
+  print("Do nothing!")
+}
+```
+
+**(c)** Extend part (b) by filling in the blanks to complete the following logic:
+
+-   if `micr` is less than 55, print `"Buy"`.
+
+-   if `micr` is greater than or equal to 55 AND less than 75, print `"Do nothing!"`.
+
+-   if `micr` is greater than or equal to 75, print `"Sell!"`.
+
+```{r error=T}
+micr <- 105.67
+
+if (micr < 55) {
+  print("Buy")
+} else if (micr >= 55 && micr < 75) {
+  print("Do nothing!")
+} else {
+  print("Sell!")
+}
+```
+
+**(d)** In part (c), we define our strategy to buy, keep, or sell the Microsoft stock.
+However, if we don't hold any stock, it is impossible to sell the stock.
+Thus, we will add one more condition before we decide to sell a stock.
+
+We define the number of the Microsoft stocks we have as `shares`.
+
+-   If the stock price is greater than or equal to 75 AND `shares` is greater than or equal to 1, print `"Sell!"`.
+
+-   If the stock price is greater than or equal to 75 BUT `shares` is less than 1, print `"Not enough shares to sell!"`
+
+```{r error=T}
+micr <- 105.67
+shares <- 1
+
+if (micr < 55) {
+  print("Buy")
+} else if (micr >= 55 && micr < 75) {
+  print("Do nothing!")
+} else {
+  if(shares >= 1) {
+    print("Sell!")
+  } else {
+    print("Not enough shares to sell!")
+  }
+}
+```
+
+## Question 5
+
+In this question, we will practice using `ifelse()` function.
+
+Download `HW7_3.txt` file from Canvas.
+In `HW7_3.txt` file, there are three variables: `date`, `apple`, and `micr`.
+
+**(a)** Using `read.table()` function, read `HW7_3.txt` file and save it as `stocks`.
+In the third line, we use `as.Date()` function to define `date` as calendar dates.
+
+Note that R is able to recognize a *data frame* from your data file.
+In this case, you don't need to tell about row names and variable names.
+Simply use `read.table()` function without additional arguments.
+
+```{r error=T}
+stocks <- read.table("HW7_3.txt", header = TRUE)
+head(stocks)
+stocks$date <- as.Date(stocks$date)  # date variable
+```
+
+**(b)** Use `ifelse()` function to test if `micr` is above 60 but below 62.
+When true, return a value of 1.
+When false, return a value of 0.
+Add the result to a data frame `stocks` as a variable `micr_buy`.
+
+```{r error=T}
+stocks$micr_buy <- ifelse(stocks$micr > 60 & stocks$micr < 62, 1, 0)
+head(stocks)
+```
+
+**(c)** Use `ifelse()` function to test if `apple` is greater than 117.
+When true, return the value of `date`.
+When false, return `NA`.
+Add the result to a data frame `stocks` as a variable `apple_date`.
+
+```{r error=T}
+stocks$apple_date <- ifelse(stocks$apple > 117, stocks$date, NA)
+```
+
+**(d)** We print out a data frame `stocks`.
+
+```{r error=T}
+print(stocks)
+```
+
+We can see that `apple_date` has numeric values, not dates.
+Because we did not define `apple_date` as a date object in part (c), it was automatically saved as a numeric variable.
+
+In part (a), `stocks$date` was defined as a date variable, but after using `ifelse()` function, `stocks$apple_date` became a numeric variable.
+
+When we wish to change a numeric variable to a date variable, we can change the *class* of the numeric variable to `"Date"`.
+Complete the following R code.
+
+```{r error=T}
+class(stocks$apple_date) <- "Date"
+print(stocks)
+```
+
+## Question 6
+
+In this question, we will use `switch()` function in a more complicated way.
+
+Assume that `x` always takes a single integer between 0 and 9.
+We wish to change `x` into a matching character string.
+For example, if the value of `x` is 3, then return `"three"`.
+
+**(a)** Use `switch()` function to produce a command that takes in `x` and returns a matching character string for all possible values $0, 1, \ldots, 9$.
+
+```{r error=T}
+x <- 3
+result <- switch(x + 1,
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine"
+)
+print(result)
+
+```
+
+**(b)** Copy and paste your code from part (a).
+Change the value of `x` to 0.
+Confirm that your code prints out `"zero"`.
+
+```{r error=T}
+x <- 0
+result <- switch(x + 1,
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine"
+)
+print(result)
+
+
+```
+
+## Question 7
+
+A `for` loop has the following format:
+
+```{r eval=F}
+for(var in seq){
+  your code
+} 
+```
+
+When we use `for` loop, we may consider the following two approaches:
+
+1)  In `seq`, we save all values which `var` can take from. For each element of `seq`, we execute the `for` loop.
+
+For example, a variable `primes` contains all values we will use to execute the `for` loop.
+
+```{r eval=F}
+primes <- c(2, 3, 5, 7, 11, 13)
+
+for (p in primes) {
+  print(p)
+}
+```
+
+In this example, `p` takes the value of each element in `primes`.
+
+2)  In `seq`, we save all indices of another variable which has all values we will take to run the `for` loop.
+
+```{r eval=F}
+primes <- c(2, 3, 5, 7, 11, 13)
+
+for (i in 1:length(primes)) {
+  print(primes[i])
+}
+```
+
+In this example, `i` takes a value from 1 to 6.
+Inside your `for` loop, you can extract the `i`th element of `primes` by using `primes[i]`.
+
+Thus, in the first example, `p` takes each element of `primes`.
+In the second example, `primes[i]` takes the `i`th element of `primes`.
+
+Let's practice.
+
+**(a)** We want to print out each element of `primes`, one by one, by using `for` loop.
+(Do not print out all values of `primes` at once by using `print(primes)`)
+
+Complete two `print()` functions below.
+
+```{r error=T}
+primes <- c(2, 3, 5, 7, 11, 13)
+# example 1
+for (p in primes) {
+  print(p)
+}
+
+# example 2
+for (i in 1:length(primes)) {
+  print(primes[i])
+}
+```
+
+**(b)** A vector `linkedin` contains the number of views your LinkedIn profile had in the last seven days.
+Write a `for` loop that iterates over all the elements of `linkedin` and prints out every element separately.
+Do this in two ways: 1) using the "example 1" and "example 2" above.
+
+```{r error=T}
+linkedin <- c(16, 9, 13, 5, 2, 17, 14)
+
+# example 1
+for (view in linkedin){
+  print(view)
+}
+
+# example 2
+for (i in 1:length(linkedin)){
+  print(linkedin[i])
+}
+```
+
+## Question 8
+
+In the lecture note, we had
+
+```{r error=T}
+name <- "Bart"
+x <- switch(name, Homer=12, Lisa=34, Bart=90, Maggie=50, NA)
+```
+
+Now `name` is a character vector.
+Unfortunately, `switch()` function doesn't work for a vector.
+
+For example,
+
+```{r error=T}
+name <- c("Bart", "Homer", "Mihye", "Homer")
+x <- switch(name, Homer=12, Lisa=34, Bart=90, Maggie=50, NA)
+```
+
+Thus, we wish to create a `for` loop to perform `switch()` function for *each element* of `name`.
+
+Complete the following R code.
+
+```{r error=T}
+name <- c("Bart", "Homer", "Mihye", "Homer")  # do not change this line
+output <- c()                                 # do not change this line
+
+for(i in seq_along(name)){
+  output[i] <- switch(name[i], 
+                      Homer=12, 
+                      Lisa=34, 
+                      Bart=90, 
+                      Maggie=50, 
+                      NA)
+}
+print(output)
+
+```
+
+-   Note that `seq_along(name)` is the same as `1:length(name)`.
+
+-   Since you perform `switch()` function for each element of `name`, you also need to save the output as a vector.
+    To store your output, I initialized `output` as a NULL object.
+
+-   At the `i`-th iteration, you may use `output[i]` to save your output obtained from the `switch()` function.
+    After executing your `for` loop, you will have a vector `output`.

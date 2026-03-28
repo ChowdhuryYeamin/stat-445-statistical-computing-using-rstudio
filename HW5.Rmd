@@ -1,0 +1,184 @@
+---
+title: "Homework #5"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+---
+
+## Question 1
+
+`HW5_1.txt` file is part of the National Football League 1976 Team Performance data. It shows the number of games won for each team per 14-game season.
+
+**(a)** Read `HW5_1.txt` file and save it as `football`.
+
+```{r error=T}
+football <- scan("/Users/yaminayon/Downloads/HW5_1.txt")
+football
+
+```
+
+**(b)** Calculate the average number of games won.
+
+```{r error=T}
+average_winning <- mean(football)
+average_winning
+
+```
+
+## Question 2
+
+`HW5_2.txt` file is obtained from an epidemiological survey to investigate snoring as a possible risk factor for heart disease. The subjects were classified according to their snoring level, as reported by their spouses.
+
+**(a)** Read `HW5_2.txt` file and save it as `snoring`.
+
+There are so many observations in this data. Please do **not** print out all observations.
+
+```{r error=T}
+snoring <- read.table("/Users/yaminayon/Downloads/HW5_2.txt")
+head(snoring)
+```
+
+**(b)** Calculate the number of observations.
+
+```{r error=T}
+dim(snoring)[1]
+
+```
+
+**(c)** Find the number of observations for each category.
+
+```{r error=T}
+table(snoring$V1)
+
+```
+
+## Question 3
+
+**(a)** Read `HW5_3.txt` file and save it as `Q3`.
+
+```{r error=T}
+Q3 <- read.table("/Users/yaminayon/Downloads/HW5_3.txt")
+
+```
+
+**(b)** Find the number of observations and the number of variables.
+
+```{r error=T}
+N_obs <- dim(Q3)[1]
+N_var <- dim(Q3)[2]
+N_obs
+N_var
+
+```
+
+## Question 4
+
+`HW5_4.xls` is an excel file. It has gasoline mileage performance for 32 automobiles.
+
+**(a)** Read this data using `read.csv()` function and save it as `automobiles`.
+
+```{r error=T}
+automobiles <- read.csv("/Users/yaminayon/Downloads/HW5_4.csv")
+automobiles
+```
+
+**(b)** `HW5_5.txt` contains the automobile names. Read this data and use it as the row names of `automobiles`.
+
+```{r error=T}
+
+auto_names <- read.table("/Users/yaminayon/Downloads/HW5_5.txt")
+dim(automobiles)
+dim(auto_names)
+rownames(automobiles) <- auto_names$V1
+auto_names$V1
+head(automobiles)
+
+
+
+```
+
+## Question 5
+
+We recorded the radial velocity of a spiral galaxy measured at 323 points in the area of sky which it covers. All the measurements lie within seven slots crossing at the origin. The positions of the measurements given by four variables.
+
+This data is available from <https://hastie.su.domains/ElemStatLearn/datasets/galaxy.data>
+
+**(a)** Read this data set and save it as `galaxy`.
+
+```{r error=T}
+url <- "https://hastie.su.domains/ElemStatLearn/datasets/galaxy.data"
+galaxy <- read.table(url, header = TRUE, sep = ",")
+head(galaxy)
+
+```
+
+**(b)** Calculate the average of `velocity` in `galaxy`.
+
+```{r error=T}
+avr <- mean(galaxy$velocity)
+avr
+
+```
+
+## Question 6
+
+`iris` is a built-in data set in R.
+
+A data set `iris` gives the measurements in centimeters of the variables sepal length and width and petal length and width, respectively, for 50 flowers from each of 3 species of iris. The species are Iris *setosa*, *versicolor*, and *virginica*.
+
+**(a)** Find the column names.
+
+```{r error=T}
+column_names <- colnames(iris)
+column_names
+
+```
+
+**(b)** Using `mean()` function, calculate the average petal length of Iris *versicolor*.
+
+```{r error=T}
+versicolor_mean <- mean(iris$Petal.Length[iris$Species == "versicolor"])
+versicolor_mean
+
+iris$Petal.Length[iris$Species == "versicolor"]
+```
+
+**Hint**:
+
+1)  Find the row index positions of Iris versicolor
+
+2)  Find the values of `Petal.Length` in those rows
+
+3)  Calculate the average of those values
+
+## Question 7
+
+Knight and Skagen collected during a field study on the foraging behaviour of wintering Bald Eagles in Washington State, USA data concerning 160 attempts by one (pirating) Bald Eagle to steal a chum salmon from another (feeding) Bald Eagle.
+
+This data set `eagles` is available from R package `MASS`.
+
+**(a)** Find the number of rows in this data set.
+
+```{r error=T}
+num_rows <- nrow(eagles)
+num_rows
+
+
+```
+
+**(b)** In this data set, there are five variables.
+
+-   y: Number of successful attempts
+-   n: Total number of attempts
+-   P: Size of pirating eagle (L = large, S = small)
+-   A: Age of pirating eagle (I = immature, A = adult)
+-   V: Size of victim eagle (L = large, S = small)
+
+Find the *total* number of successful attempts for large adult eagles. Use `sum()` function and square brackets.
+
+```{r error=T}
+successful_attempts_large_adult <- sum(eagles$y[eagles$P == "L" & eagles$A == "A"])
+successful_attempts_large_adult
+
+```
+
+**Hint**: Find the row index positions of data from large adult eagles, and then calculate the sum of the number of successful attempts in those rows.

@@ -1,0 +1,520 @@
+---
+title: "Homework #3"
+author: 'Name: Yeamin Chowdhury'
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+## Question 1
+
+**(a)** Use `diag()` function to define
+
+$$
+\mathbf{Z} =
+\left(\begin{array}{rrr}
+5 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 2
+\end{array} \right)
+$$
+
+```{r error=T}
+vector <- c(5,4,2)
+Z <-diag(vector <- c(5,4,2))
+print(Z)
+```
+
+**(b)** When we compute the inverse of a matrix, we need to check whether its determinant is zero or not.
+If the determinant is zero, the inverse matrix does not exist.
+
+Let's check whether the determinant of $\mathbf{A}$ is zero or not.
+To calculate the determinant, we can use `det()` function.
+For example, the determinant of `x` can be found by using `det(x)`.
+
+```{r error=T}
+A <- matrix(c(3,1,3,-1,5,2,2,4,-1), 3, 3)  # defined in HW2
+A
+det(A)
+
+```
+
+**(c)** Calculate $\mathbf{Z}^{-1}$.
+
+```{r error=T}
+Z_inverse <- solve(Z)
+Z_inverse
+```
+
+**(d)** Calculate $(\mathbf{A+Z})^\prime$.
+
+```{r error=T}
+t(A+Z)
+
+```
+
+**(e)** Calculate $(\mathbf{A-2Z})^{-1}$.
+
+```{r error=T}
+solve(A - 2*Z)
+```
+
+**(f)** Use `diag()` function to define
+
+$$
+\mathbf{Y} =
+\left(\begin{array}{rrrr}
+1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1
+\end{array} \right)
+$$
+
+```{r error=T}
+Y <- diag(1,4,4)
+print(Y)
+```
+
+## Question 2
+
+Consider a matrix `A` with the following R output:
+
+```{r eval=F}
+     [,1] [,2] [,3]
+[1,]    1    5    2
+[2,]    2    2    3
+[3,]    2    1    9
+```
+
+**(a)** Define a matrix `A`.
+
+```{r error=T}
+A <- matrix(c(1,2,2,5,2,1,2,3,9),3,3)
+A
+
+```
+
+**(b)** Find the eigenvalues of `A`.
+(that is, $\lambda_1$, $\lambda_2$, $\lambda_3$)
+
+```{r error=T}
+eigenValues <- eigen(A)$values
+eigenValues
+
+```
+
+**(c)** Find the largest eigenvalue of `A` by using an R code.
+(Note that you don't need to use `max()` function)
+
+```{r error=T}
+largestEigenValue <- sort(eigenValues, decreasing = TRUE)[1]
+largestEigenValue
+
+
+
+```
+
+**(d)** Show that $|\mathbf{A}-\lambda\mathbf{I}|=0$ for the second largest eigenvalue $\lambda$, where $|\cdot|$ is the determinant of a matrix and $\mathbf{I}$ is an identity matrix.
+(you may not have exactly zero.)
+
+```{r error=T}
+secondLargestEigenValue = sort(eigenValues, decreasing = TRUE)[2]
+secondLargestEigenValue
+det(A - secondLargestEigenValue * diag(x = 1, 3))
+
+```
+
+**(e)** Find the third eigenvector of `A`.
+
+```{r error=T}
+eigenVectors <- eigen(A)$vectors
+thirdEigenVector <- eigenVectors[,3]
+thirdEigenVector
+
+```
+
+**(f)** Show that $\mathbf{Ax}=\lambda\mathbf{x}$ for the first (largest) eigenvalue $\lambda$ and corresponding eigenvector $\mathbf{x}$.
+
+```{r error=T}
+firstEigenvector <- eigenVectors[,1]
+Ax <- A %*% firstEigenvector
+lambda_x = largestEigenValue * firstEigenvector
+print(Ax)
+print(lambda_x)
+
+
+```
+
+## Question 3
+
+Consider an array `B` with the following R output:
+
+```{r eval=F}
+, , 1
+
+     [,1] [,2] [,3] [,4] [,5]
+[1,]   30   27   24   21   18
+[2,]   29   26   23   20   17
+[3,]   28   25   22   19   16
+
+, , 2
+
+     [,1] [,2] [,3] [,4] [,5]
+[1,]   15   12    9    6    3
+[2,]   14   11    8    5    2
+[3,]   13   10    7    4    1
+```
+
+Using `array()` function, define the array `B`.
+(You don't need to type all of entries one by one)
+
+```{r error=T}
+array(seq(30, 1, by=-1), c(3, 5, 2))
+```
+
+## Question 4
+
+We have three vectors of Apple, IBM, and Microsoft stock prices:
+
+```{r}
+apple <- c(109.49, 109.90, 109.11, 109.95, 111.03, 112.12, 113.95, 113.30, 
+           115.19, 115.19,115.82, 115.97, 116.64, 116.95, 117.06, 116.29,
+           116.52, 117.26, 116.76, 116.73, 115.82)
+
+ibm <- c(159.82, 160.02, 159.84, 160.35, 164.79, 165.36, 166.52, 165.50, 
+         168.29, 168.51, 168.02, 166.73, 166.68, 167.60, 167.33, 167.06, 
+         166.71, 167.14, 166.19, 166.60, 165.99)
+
+micr <- c(59.20, 59.25, 60.22, 59.95, 61.37, 61.01, 61.97, 62.17, 62.98, 
+          62.68, 62.58, 62.30, 63.62, 63.54, 63.54, 63.55, 63.24, 63.28, 
+          62.99, 62.90, 62.14)
+```
+
+**(a)** Use `cbind()` function to column bind `apple`, `ibm`, and `micr` together, in that order, as `stocks`.
+
+```{r error=T}
+stocks <- cbind(apple, ibm, micr)
+print(stocks)
+
+```
+
+**(b)** Use `rbind()` to row bind the three vectors together, in the same order, as `stocks2`.
+
+```{r error=T}
+stocks2 <- rbind(apple, ibm, micr)
+print(stocks2)
+```
+
+**(c)** Print the third row of `stocks`.
+
+```{r error=T}
+stocks[3,]
+
+
+```
+
+**(d)** Print the fourth and fifth rows of the `ibm` column of `stocks`.
+
+```{r error=T}
+
+stocks[c(5,6),2]
+
+```
+
+**(e)** Print the `apple` and `micr` columns from `stocks` using `c()` function inside the brackets.
+
+```{r error=T}
+stocks[,c(1,3)]
+```
+
+## Question 5
+
+Let's create a numeric vector, a character vector, and a logical vector.
+We have a numeric vector `ibm_stock` for IBM stock prices as shown below.
+
+```{r error=T}
+ibm_stock <- c(159.82, 160.02, 159.84)
+```
+
+**(a)** Similarly, create a character vector `finance` with the finance-related words "stocks", "bonds", and "investments" in that order.
+
+```{r error=T}
+finance <- c("stocks", "bonds", "investments")
+```
+
+**(b)** Create a logical vector `logic` with TRUE, FALSE, TRUE in that order.
+
+```{r error=T}
+logic <-c(TRUE, FALSE, TRUE)
+```
+
+**(c)** Use an R function to confirm that `finance` is a character vector and `logical` is a logical vector.
+
+```{r error=T}
+class(finance)
+class(logic)
+
+```
+
+## Question 6
+
+Suppose you have a fruit basket with five apples.
+You want to store the number of apples in a variable with the name `my_apples`.
+
+**(a)** Assign the value 5 to the variable `my_apples` and print out the value of the variable `my_apples`.
+
+```{r error=T}
+my_apples <- 5
+print(my_apples)
+
+```
+
+**(b)** Every tasty fruit basket needs oranges, so you decide to add six oranges.
+Create the variable `my_oranges` and assign the value 6 to it.
+
+```{r error=T}
+my_oranges <- 6
+
+```
+
+**(c)** You want to calculate how many pieces of fruit you have in total.
+Add the variables `my_apples` and `my_oranges` and assign the result of adding `my_apples` and `my_oranges` to a new variable `my_fruit`.
+
+```{r error=T}
+my_fruit <- my_apples + my_oranges
+my_fruit
+```
+
+**(d)** If you run the following R code, you will get an error message.
+Explain why you get the error.
+
+```{r error=T}
+my_apples <- 5 
+my_oranges <- "six" 
+my_fruit <- my_apples + my_oranges 
+#Because my_oranges is a character variable and R can not add variables with two different data types.
+```
+
+**(e)** Modify the code so that R knows you have 6 oranges and thus a fruit basket with 11 pieces of fruit.
+
+```{r error=T}
+my_apples <- 5 
+my_oranges <- 6 
+my_fruit <- my_apples + my_oranges 
+print(my_fruit)
+```
+
+## Question 7
+
+To print out the following R output:
+
+```{r eval=F}
+print("STAT 445/645") 
+print("Fall 2022")
+```
+
+use `cat()` function below.
+(please use `cat()` function only once, not twice.)
+
+```{r error=T}
+cat("STAT 445/645", "Fall 2022", sep = "\n" )
+
+```
+
+(Your html output will show \## each line. No worries!)
+
+## Question 8
+
+Let's study relational operators.
+
+**(a)** Write R code to see if `TRUE` equals `FALSE`.
+
+```{r error=T}
+TRUE == FALSE
+
+```
+
+**(b)** Check if -6\*14 is not equal to 17-101.
+
+```{r error=T}
+-6*14 != 17-101
+```
+
+**(c)** Check whether the strings `"useR"` and `"user"` are equal.
+
+```{r error=T}
+"useR" == "user"
+```
+
+**(d)** Let's compare logicals to numerics.
+Check if `TRUE` and 1 are equal.
+
+```{r error=T}
+TRUE == 1
+```
+
+**(e)** Check whether -6\*5+2 is greater than or equal to -10+1.
+
+```{r error=T}
+-6*5+2 >= -10+1
+```
+
+**(f)** Let's compare character strings.
+Check whether `"dog"` is smaller than `"Cats"`.
+R determines the 'greater than' relationship based on alphabetical order.
+
+```{r error=T}
+"dog" < "Cats"
+```
+
+**(g)** Check whether `TRUE` is greater than `FALSE`.
+
+```{r error=T}
+TRUE > FALSE
+```
+
+## Question 9
+
+In this question, you will take a trip to Vegas, where you will learn how to analyze your gambling results using vectors in R.
+
+**(a)** Assign the value `"Go!"` to the variable `vegas`.
+Remember that R is case sensitive.
+
+```{r error=T}
+vegas <- "Go!"
+vegas
+```
+
+**(b)** You decide to summarize all the winnings and losses for the last week.
+You only played poker and roulette.
+
+For `poker`:
+
+On Monday you won \$140, Tuesday you lost \$50, Wednesday you won \$20, Thursday you lost \$120, Friday you won \$240.
+
+We have a variable `poker` defined below:
+
+```{r}
+poker <- c(140, -50, 20, -120, 240)
+```
+
+For `roulette`:
+
+On Monday you lost \$24, Tuesday you lost \$50, Wednesday you won \$100, Thursday you lost \$350, Friday you won \$10.
+
+Similar to `poker`, create the variable `roulette`.
+
+```{r error=T}
+roulette <- c(-24, -50, 100, -350, 10)
+```
+
+**(c)** Now you will try to understand what the overall profit or loss per day of the week was.
+The total daily profit is the sum of the profit/loss you realized on poker per day, and the profit/loss you realized on roulette per day.
+
+In R, this is just the sum of `roulette` and `poker`.
+
+Assign to the variable `total_daily` how much you won or lost on each day in total (poker and roulette combined).
+
+In this question, please do not use `sum()` function yet.
+
+```{r error=T}
+total_daily <- poker + roulette
+  
+print(total_daily)
+```
+
+**(d)** In part (c), it looks like you had a mix of good and bad days.
+Then, you wonder if there may be a very tiny chance you have lost money over the week in total.
+
+A function that helps you to answer this question is `sum()` in R.
+It calculates the sum of all elements of a vector.
+
+For example, to calculate the total amount of money you have lost/won with poker you do:
+
+```{r eval=F}
+total_poker <- sum(poker)
+print(total_poker)
+```
+
+Similarly, calculate the total amount of money that you have won/lost with roulette and assign to the variable `total_roulette`.
+
+```{r error=T}
+total_poker <- sum(poker)
+total_roulette <-  sum(roulette)
+```
+
+**(e)** From part (d), you have the totals for roulette and poker.
+Now you can calculate `total_week` which is the sum of all gains and losses of the week.
+Use `total_poker` and `total_roulette` to calculate `total_week`.
+
+```{r error=T}
+total_week <- sum(total_daily)
+print(total_week)
+```
+
+**(f)** In part (e), it seems like you lost money.
+A possible explanation might be that your skills in roulette are not as well developed as your skills in poker.
+So maybe your total gains in poker are higher than in roulette.
+
+Check if your total gains in poker are higher than for roulette by using a comparison.
+Simply print out the result of this comparison.
+(Your output will be either `TRUE` or `FALSE`.)
+
+```{r error=T}
+isPokerMax <- total_poker > total_roulette
+print(isPokerMax)
+
+```
+
+**(g)** Suppose that you won more money from poker.
+Thus, let's focus on poker from now on.
+For better performance, you may investigate your earnings at the beginning of the working week compared to the end of it.
+
+Assign the poker results of Monday and Tuesday to the variable `poker_start` by using square brackets.
+Remember that Monday and Tuesday were the *first two* days you played.
+
+```{r error=T}
+poker_start <- poker[1:2]
+
+print(poker_start)
+```
+
+**(h)** Assign the poker results of Thursday and Friday to the variable `poker_end` by using square brackets.
+Remember that Thursday and Friday were the *fourth and fifth* days you played.
+
+```{r error=T}
+poker_end <- poker[4:5]
+
+print(poker_end)
+```
+
+**(i)** We can use `mean()` function to calculate the mean of a variable.
+For example, the following code calculates the mean of `x`.
+
+```{r eval=F}
+mean(x)
+```
+
+Calculate the averages of the values in `poker_start` and `poker_end`, respectively, with `mean()` function.
+
+```{r error=T}
+avr_start <- mean(poker_start)
+avr_end <- mean(poker_end)
+print(c(avr_start, avr_end))
+
+```
+
+**(j)** Check whether your performance on poker at the beginning of the working week (Monday and Tuesday) was better than that at the end of the working week (Thursday and Friday) on average.
+(Your output will be either `TRUE` or `FALSE`.)
+
+You can use your code from part (i).
+
+```{r error=T}
+print(avr_start > avr_end)
+```
+
+**(k)** Check which elements in `poker` are positive and assign this to `selection`.
+From `selection`, you can find whether you won (`TRUE`) or lost (`FALSE`) any money for each day.
+(that is, `selection` is a logical vector)
+
+```{r error=T}
+selection <- poker > 0
+print(selection)
+```

@@ -1,0 +1,421 @@
+---
+title: "Homework #6"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+---
+
+## Question 1
+
+We have three vectors of Apple, IBM, and Microsoft stock prices:
+
+```{r}
+apple <- c(109.49, 109.90, 109.11, 109.95, 111.03, 112.12, 113.95, 113.30, 115.19, 115.19,115.82, 115.97, 116.64, 116.95, 117.06, 116.29, 116.52, 117.26, 116.76, 116.73, 115.82)
+
+ibm <- c(159.82, 160.02, 159.84, 160.35, 164.79, 165.36, 166.52, 165.50, 168.29, 168.51, 168.02, 166.73, 166.68, 167.60, 167.33, 167.06, 166.71, 167.14, 166.19, 166.60, 165.99)
+
+micr <- c(59.20, 59.25, 60.22, 59.95, 61.37, 61.01, 61.97, 62.17, 62.98, 62.68, 62.58, 62.30, 63.62, 63.54, 63.54, 63.55, 63.24, 63.28, 62.99, 62.90, 62.14)
+```
+
+**(a)** Create a data frame named `stocks` with `apple`, `ibm`, and `micr`.
+
+```{r error=T}
+stocks <- data.frame(apple, ibm, micr)
+head(stocks)
+```
+
+**(b)** Change the column names to `Apple`, `IBM`, and `Microsoft` in that order.
+
+```{r error=T}
+colnames(stocks) <- c("Apple", "IBM", "Microsoft")
+head(stocks)
+```
+
+**(c)** Find the average of `Apple`, `IBM`, and `Microsoft` stock prices, respectively. Your output must be a $3 \times 1$ vector. Save your output as `mymean`.
+
+Do not use `sum` or `apply` function.
+
+```{r error=T}
+mymean <- colMeans(stocks)
+print(mymean)
+```
+
+**(d)** Find the sum of `Apple`, `IBM`, and `Microsoft` stock prices, respectively. Your output must be a $3 \times 1$ vector. Save your output as `mysum`.
+
+Do not use `sum` or `apply` function.
+
+```{r error=T}
+mysum <- colSums(stocks)
+print(mysum)
+```
+
+**(e)** Create a matrix `mymatrix` in which the first row is `mymean` and the second row is `mysum`.
+
+```{r error=T}
+mymatrix <- rbind(mymean, mysum)
+print(mymatrix)
+```
+
+**(f)** Change the row names of `mymatrix` as `average` and `total sum`.
+
+```{r error=T}
+rownames(mymatrix) <- c("average", "total sum")
+print(mymatrix)
+```
+
+**(g)** Save `mymatrix` to a text file `Q1_output.txt`. The entries in the text file must be exactly the same as
+
+```{r eval=F}
+write.table(mymatrix, file = "Q1_output.txt", row.names = FALSE, col.names = FALSE, quote = FALSE)
+```
+
+That is, do not save row names and column names in the text file.
+
+```{r error=T}
+
+```
+
+**(h)** Submit `Q1_output.txt` file.
+
+## Question 2
+
+In this question, we will use a data set `mtcars` that is already stored in R. To see this data set, we type
+
+```{r}
+data(mtcars)
+```
+
+This data comprises fuel consumption and some aspects of automobile design and performance for several automobiles.\
+To see the first few observations, we use `head()` function:
+
+```{r}
+head(mtcars)
+```
+
+**(a)** To see the structure of `mtcars`, use `str()` function.
+
+```{r error=T}
+str(mtcars)
+```
+
+**(b)** From part (a), find the number of observations ($n$) and the number of variables ($p$). Complete the following sentence:
+
+The number of observations is \_32\_ and the number of variables is \_11\_.
+
+**(c)** Check if `mtcars` is a vector, matrix, array or data frame.
+
+```{r error=T}
+class(mtcars)
+```
+
+**(d)** Check if the first variable in `mtcars` is a numeric vector, character vector, logical vector, or a factor.
+
+```{r error=T}
+class(mtcars[,1])
+```
+
+## Question 3
+
+In this question, we will play with a data frame. For all of questions, you should use R code to answer it. Don't find the answer by eyeball.
+
+You want to construct a data set that describes the main characteristics of eight planets in our solar system. The main features of a planet are:
+
+-   `name`: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune
+
+-   `type`: The type of planet (`Terrestrial planet` or `Gas giant`)
+
+-   `diameter`: The planet's diameter relative to the diameter of the Earth.
+
+-   `rotation`: The planet's rotation across the sun relative to that of the Earth.
+
+-   `rings`: If the planet has rings or not (`TRUE` or `FALSE`).
+
+```{r}
+name <- c("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", 
+          "Uranus", "Neptune")
+type <- c("Terrestrial planet", "Terrestrial planet", "Terrestrial planet", 
+          "Terrestrial planet", "Gas giant", "Gas giant", 
+          "Gas giant", "Gas giant")
+diameter <- c(0.382, 0.949, 1, 0.532, 11.209, 9.449, 4.007, 3.883)
+rotation <- c(58.64, -243.02, 1, 1.03, 0.41, 0.43, -0.72, 0.67)
+rings <- c(FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE)
+```
+
+**(a)** Construct a data frame `planets` with `name`, `type`, `diameter`, `rotation`, and `rings`, in this order.
+
+```{r error=T}
+planets <- data.frame(name, type, diameter, rotation, rings)
+print(planets)
+```
+
+From now on, we will use only a data frame `planets`. To avoid any confusion, let's remove the globally defined vectors `name`, `type`, `diameter`, `rotation`, and `rings`. To call a variable in a data frame `planets`, you first need to type `planets` before typing a variable name.
+
+```{r}
+rm(list=c("name","type", "diameter", "rotation", "rings"))
+```
+
+**(b)** Use `str()` function to investigate the structure of `planets`.
+
+```{r error=T}
+str(planets)
+```
+
+**(c)** From part (b), determine if each variable is numeric, character, or logical.
+
+-   `name` is a character variable.
+
+-   `type` is a character variable.
+
+-   `diameter` is a numeric variable.
+
+-   `rotation` is a numeric variable.
+
+-   `rings` is a logical variable.
+
+**(d)** Using `$` sign, find the diameters of all planets in `planets`.
+
+```{r error=T}
+planets$diameter
+```
+
+**(e)** Using square brackets, repeat part (d).
+
+```{r error=T}
+planets[, "diameter"]
+```
+
+**(f)** Using square brackets, create a subset of `planets` consisting of `name` and `diameter`. Name it as `planets2`.
+
+```{r error=T}
+planets2 <- planets[, c("name", "diameter")]
+print(planets2)
+```
+
+**(g)** Find the first five values in the `diameter`.
+
+```{r error=T}
+planets$diameter[1:5]
+```
+
+**(h)** Find all data on Mars (the fourth row) using square brackets.
+
+```{r error=T}
+planets[4,]
+```
+
+**(i)** Repeat part (h) using `subset()` function.
+
+```{r error=T}
+subset(planets, name == "Mars")
+```
+
+**(j)** Find the diameter of Mercury (in the first row). (Use R code)
+
+```{r error=T}
+planets$diameter[1]
+```
+
+**(k)** Use `$` sign to select the `rings` variable from `planets`.
+
+```{r error=T}
+planets$rings
+```
+
+**(l)** Some planets in our solar system have rings and others do not. Unfortunately you cannot recall their names. Using square brackets and part (k), find the names of the planets that have rings.
+
+```{r error=T}
+planets$name[planets$rings == TRUE]
+```
+
+**(m)** In part (l), we were interested in only names. Now let us find all information available (that is, all five variables) for the planets with rings. Complete the following R code.
+
+```{r error=T}
+planets[planets$rings == TRUE,]
+```
+
+**(n)** Using `subset()` function, repeat part (m). Please do not type `==TRUE`.
+
+```{r error=T}
+subset(planets, rings)
+```
+
+**(o)** Using `subset()` function, find the planets that have a diameter smaller than Earth. That is, find planets with `diameter` \< 1.
+
+```{r error=T}
+subset(planets, diameter < 1)
+```
+
+**(p)** Arrange a data frame `planets` such that it starts with the smallest planets and ends with the largest one. That is, arrange `planets` in ascending order of `diameter`.
+
+```{r error=T}
+planets <- planets[order(planets$diameter), ]
+print(planets)
+```
+
+**(q)** Find the type of the planet with the smallest diameter.
+
+```{r error=T}
+planets$type[1]
+```
+
+**Hint**: You don't need to use `order()`, `sort()`, or `rank()` function.
+
+## Question 4
+
+A library `MASS` has a data set `road` with the annual deaths in road accidents for half the US states.
+
+```{r}
+library(MASS)
+head(road)  # see the first few observations
+```
+
+Rows show 'state' names. Columns are
+
+-   `deaths` number of deaths.
+
+-   `drivers` number of drivers (in 10,000s).
+
+-   `popden` population density in people per square mile.
+
+-   `rural` length of rural roads, in 1000s of miles.
+
+-   `temp` average daily maximum temperature in January.
+
+-   `fuel` fuel consumption in 10,000,000 US gallons per year.
+
+**(a)** Find the number of observations ($n$) and the number of variables ($p$).
+
+```{r error=T}
+n <- nrow(road)
+p <- ncol(road)
+n
+p
+gead(road)
+```
+
+The number of observations is 26 and the number of variables is 6.
+
+**(b)** Using `sort()` function, find the biggest number of drivers.
+
+```{r error=T}
+sort(road$drivers)[26]
+```
+
+**(c)** Using `max()` or `which.max()` function, find the biggest number of drivers.
+
+```{r error=T}
+max(road$drivers)
+```
+
+**(d)** Rearrange a data frame `road` in descending order of `fuel` and save it as `road_by_fuel`. Print out the first six observations (rows) of `road_by_fuel`.
+
+```{r error=T}
+road_by_fuel <- road[order(road$fuel, decreasing = TRUE),]
+head(road_by_fuel)
+```
+
+**(e)** Using `road_by_fuel`, print out the row of the state having the highest annual fuel consumption.
+
+```{r error=T}
+road_by_fuel[1,]
+```
+
+**(f)** In part (e), we printed out all 6 variables. Now let's find the name of the state having the highest annual fuel consumption.
+
+Recall that the row names are state names in this data set.
+
+```{r error=T}
+rownames(road_by_fuel)[1]
+```
+
+**(g)** Using `which.max()` or `which.min()` function, print out the row of the state having the highest annual fuel consumption. Do not use `road_by_fuel` defined in part (d).
+
+```{r error=T}
+road[which.max(road$fuel),]
+```
+
+**(h)** Using `order()` function, find the number of drivers in the state having the lowest number of deaths.
+
+```{r error=T}
+road$drivers[order(road$deaths)[1]]
+```
+
+**(i)** Using `which.max()` or `which.min()` function, find the number of drivers in the state having the lowest number of deaths.
+
+```{r error=T}
+road$drivers[which.min(road$deaths)]
+```
+
+**(j)** Using `max()` or `min()` function, find the number of drivers in the state having the lowest number of deaths.
+
+```{r error=T}
+subset(road, deaths == min(deaths))$drivers
+```
+
+**(k)** Using `order()` function, print out the row of the state having the **third** lowest number of deaths.
+
+```{r error=T}
+road[order(road$deaths)[3],]
+```
+
+**(l)** In the `road` data set, Alabama is in the first row. Using `rank()` function, find the ranking of Alabama by the number of drivers and then complete the following sentence:
+
+Alabama has the \_\_\_\_th smallest number of drivers among 50 states.
+
+```{r error=T}
+driver_ranks <- rank(road$drivers)
+alabama_rank <- driver_ranks[rownames(road) == "Alabama"]
+alabama_rank
+```
+
+## Question 5
+
+We have two data frames, the first containing student information in mathematics or computer science programs and the second containing senior students.
+
+**(a)** Read `HW6_1.csv` and save it as `data1`.
+
+```{r error=T}
+data1 <- read.csv("HW6_1.csv")
+print(data1)
+
+```
+
+**(b)** Read `HW6_2.csv` and save it as `data2`.
+
+```{r error=T}
+data2 <- read.csv("HW6_2.csv")
+print(data2)
+```
+
+**(c)** A new student just enrolled in this course. His name is Timothy and his major is Mathematics. Add this new observation into `data1`.
+
+```{r error=T}
+new_student <- data.frame(Name = "Timothy", Program = "Mathematics")
+data1 <- rbind(data1, new_student)
+print(data1)
+
+```
+
+**(d)** We collected new information - student's minor.
+
+```{r}
+minor <- c("Mathematics", "Statistics", "Mathematics", "Soc Rsrch Mthds & Appl Stat", NA, "Big Data",
+           NA, NA, "Psychology", NA, "Mathematics", "Computer Sci and Engr", "Mathematics", NA, NA,
+           "Statistics", "Mathematics", "Mathematics", "Big Data", NA, "Electrical Engr", 
+           "Computer Sci and Engr", "Cybersecurity")
+```
+
+Add this variable `minor` into `data2`.
+
+```{r error=T}
+data2$minor <- minor
+print(data2)
+```
+
+**(e)** Combine two data frames, `data1` and `data2`, based on `Name` and save it as `Stat445`. `Stat445` should include all the information available in `data1` or `data2`. If any of information is unavailable, fill the entry with `NA`. `Stat445` should be sorted on student names.
+
+```{r error=T}
+Stat445 <- merge(data1, data2, by="Name", all=TRUE)
+Stat445 <- Stat445[order(Stat445$Name), ]
+print(Stat445)
+
+```

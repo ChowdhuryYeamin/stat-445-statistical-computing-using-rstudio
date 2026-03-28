@@ -1,0 +1,358 @@
+---
+title: 'Homework #2'
+author: 'Name: Yeamin Chowdhury'
+output:
+  html_document: default
+  pdf_document: default
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+## Question 1
+
+A probability density function for a normal distribution with mean $\mu$
+and standard deviation $\sigma$ is $$
+\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\big(\frac{x-\mu}{\sigma}\big)^2}.
+$$ For the standard normal distribution, it is $$
+\frac{1}{\sqrt{2\pi}}e^{-\frac{1}{2}x^2}
+$$ since $\mu=0$ and $\sigma=1$.
+
+In R, we use `pi` for $\pi$. For example, to calculate $2\pi$, we use
+
+```{r}
+2*pi
+```
+
+Write an R code to calculate the value of the probability density
+function for the standard normal distribution when $x=3$. (You should
+NOT use `dnorm` function)
+
+```{r error=T}
+
+x <- 3
+sigma <- 1
+mu <- 0     
+
+density_value <- (1 / (sigma * sqrt(2 * pi))) * exp(-0.5 * ((x - mu) / sigma)^2)
+density_value
+
+```
+
+The correct answer is 0.004431848. Confirm that you answer is correct.
+
+## Question 2
+
+**(a)** Fill in the blanks to define (3, 3, 3, 3)
+
+```{r error=T}
+c(3, 3, 3, 3)
+```
+
+**(b)** Fill in the blanks to define (3, 3, 3, 3)
+
+```{r error=T}
+rep(3 ,4 )
+```
+
+**(c)** Fill in the blanks to define (2, 4, 6)
+
+```{r error=T}
+c(2, 4, 6)
+```
+
+**(d)** Fill in the blanks to define (2, 4, 6)
+
+```{r error=T}
+seq(2, 6, by = 2 )
+```
+
+**(e)** Fill in the blanks to define (1, 3, 5)
+
+```{r error=T}
+c(1, 3, 5)
+```
+
+**(f)** Fill in the blanks to define (1, 3, 5)
+
+```{r error=T}
+seq(1, 5, by =2 )
+```
+
+**(g)** Write an R code to define (2, 3, 4, ..., 10) using a colon (:).
+
+```{r error=T}
+2:10
+```
+
+**(h)** Fill in the blanks to define (2, 2, 3, 3, 3, 4, 5, 5, 5)
+
+```{r error=T}
+rep(c(2,3,4,5), c(2,3,1,3))
+```
+
+**(i)** Fill in the blanks to define (1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2,
+3)
+
+```{r error=T}
+rep(c(1, 2, 3) ,4)
+```
+
+**(j)** Fill in the blanks to define (6, 6, 7, 7, 5, 5)
+
+```{r error=T}
+rep(c(6, 7, 5) , c(2, 2, 2))
+```
+
+**(k)** Fill in the blanks to define (0, 0.01, 0.02, ..., 0.99, 1)
+
+```{r error=T}
+seq(0, 1, by = 0.01)
+```
+
+**(l)** Write an R code to define (100, 99, 98, ..., 1)
+
+```{r error=T}
+seq(100, 1, by = -1)
+```
+
+## Question 3
+
+We define the stock prices of Apple as `apple` below.
+
+```{r}
+apple <- c(109.49, 109.90, 109.11, 109.95, 111.03, 112.12, 113.95, 113.30, 115.19, 115.19,115.82, 115.97, 116.64, 116.95, 117.06, 116.29, 116.52, 117.26, 116.76, 116.73, 115.82)
+```
+
+For this question, you should use an R code to answer each question. Do
+not find the answers manually.
+
+**(a)** Find the number of stock prices in `apple`.
+
+```{r error=T}
+apple <- c(109.49, 109.90, 109.11, 109.95, 111.03, 112.12, 113.95, 113.30, 115.19, 115.19,115.82, 115.97, 116.64, 116.95, 117.06, 116.29, 116.52, 117.26, 116.76, 116.73, 115.82)
+length(apple)
+```
+
+**(b)** Find the tenth element of `apple`.
+
+```{r error=T}
+apple[10]
+```
+
+**(c)** Sort `apple` in decreasing order and save your output as
+`apple2`.
+
+```{r error=T}
+apple2 = sort(apple, decreasing = TRUE)
+apple2
+```
+
+**(d)** From `apple2`, find the second highest stock price.
+
+```{r error=T}
+apple2[2]
+```
+
+**(e)** Let us do parts (c) and (d) together using only one line without
+defining `apple2`. That is, find the second highest stock price from
+`apple` (not from `apple2`)
+
+```{r error=T}
+sort(apple, decreasing = TRUE)[2]
+```
+
+**(f)** The second stock price of `apple` was a typo. It should be 110,
+not 109.90. Modify the second element of `apple`. Do not use `c()`
+function.
+
+```{r error=T}
+## write your code here
+apple[2] = 110
+print(apple) # to confirm that you modified it correctly.
+```
+
+**(g)** Round `apple` to one decimal place and print out your output.
+
+```{r error=T}
+round(apple, digits = 1)
+```
+
+**(h)** Print out the smallest integer values that are greater than or
+equal to `apple`. (Your output and `apple` will be of the same length)
+
+```{r error=T}
+rounded_up_apple <- ceiling(apple)
+rounded_up_apple
+```
+
+## Question 4
+
+**(a)** Complete the following R code to define
+
+$$
+\mathbf{x}=\left(\begin{array}{c}
+4\\
+3\\
+1
+\end{array} \right)
+$$
+
+```{r error=T}
+x <- matrix(c(4,3,1), 3, 1)
+print(x)
+```
+
+**(b)** Complete the following R code to define
+
+$$
+\mathbf{y}=\left(\begin{array}{r}
+-1\\
+2\\
+1
+\end{array} \right)
+$$
+
+```{r error=T}
+y <- matrix(c(-1, 2 ,1), 3, 1)
+print(y)
+```
+
+**(c)** Calculate $3\mathbf{x}$.
+
+```{r error=T}
+x
+3 * x
+```
+
+**(d)** Calculate $\mathbf{x}+\mathbf{y}$.
+
+```{r error=T}
+x + y
+```
+
+**(e)** Calculate $\mathbf{x}^{T}$.
+
+```{r error=T}
+x_transpose = t(x)
+x_transpose 
+```
+
+**(f)** Calculate $\mathbf{x}^{T} \mathbf{y}$.
+
+```{r error=T}
+t(x) %*% y
+```
+
+**(g)** Complete the following R code to define
+
+$$
+\mathbf{A} =
+\left(\begin{array}{rrr}
+3 & -1 & 2 \\ 1 & 5 & 4 \\ 3 & 2 & -1
+\end{array} \right)
+$$
+
+```{r error=T}
+A <- matrix(c(3,1,3,-1,5,2,2,4,-1), 3, 3)
+print(A)
+```
+
+**(h)** Write an R code to find the dimension of $\mathbf{A}$.
+
+```{r error=T}
+dim(A)
+```
+
+**(i)** Write an R code to extract the (2, 3)th element of $\mathbf{A}$.
+
+```{r error=T}
+A[2,3]
+```
+
+**(j)** Write an R code to extract the third column of $\mathbf{A}$.
+
+```{r error=T}
+A[ ,3]
+```
+
+**(k)** Write an R code to extract the second row of $\mathbf{A}$.
+
+```{r error=T}
+A[2,]
+```
+
+**(l)** Complete the following R code to define
+
+$$
+\mathbf{B} =
+\left(\begin{array}{rr}
+2 & 0 \\ 1 & -1 \\ 2& 1
+\end{array} \right)
+$$
+
+```{r error=T}
+B <- matrix(c(2,1,2,0,-1,1), 3, 2)
+print(B)
+```
+
+**(m)** Complete the following R code to define
+
+$$
+\mathbf{E} =
+\left(\begin{array}{rr}
+4 & 2 \\ 3 & 1
+\end{array} \right)
+$$
+
+```{r error=T}
+E <- matrix(c(4,3,2,1), 2, 2)
+print(E)
+```
+
+**(n)** Calculate $\mathbf{AB}$.
+
+```{r error=T}
+AB = A %*% B
+AB
+
+```
+
+**(o)** Calculate $\mathbf{BA}$. If you get an error message, explain
+why.
+
+```{r error=T}
+BA = B %*% A
+BA
+#Due to having different numbers for column of the matrix B and row of matrix A. 
+```
+
+**(p)** Calculate $\mathbf{A}^T$.
+
+```{r error=T}
+A_transpose = t(A)
+A_transpose
+```
+
+**(q)** Calculate $(\mathbf{AB})^T$.
+
+```{r error=T}
+print(AB)
+t(AB)
+```
+
+**(r)** Calculate $\mathbf{ABE}$.
+
+```{r error=T}
+ABE = AB %*% E
+ABE
+```
+
+**(s)** Delete the second column of $\mathbf{A}$ and save the remaining
+as `new.A`.
+
+```{r error=T}
+A
+new.A <- A[, -2]
+new.A
+```

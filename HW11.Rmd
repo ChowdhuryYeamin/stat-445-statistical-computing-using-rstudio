@@ -1,0 +1,511 @@
+---
+title: "Homework #11"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+In this HW, you will use R packages `MASS` and `faraway`.
+Thus, it would be better to install them before knitting this file.
+
+The following R chunk is to reduce the size of plots.
+Please do not remove this chunk.
+
+```{r}
+knitr::opts_chunk$set(warning = F, message = F, out.width = '50%') 
+
+```
+
+## Question 1
+
+A variable `temp` contains temperature measurements for 7 days.
+`temp` is a list of length 7, where each component is a vector of length 5, representing 5 measurements on a given day.
+
+```{r}
+temp <- list(Sun=c(3, 7, 9, 6, -1), Mon=c(6, 9, 12, 13, 5), Tue=c(4, 8, 3, -1, -3), 
+             Wed=c(1, 4, 7, 2, -2), Thu=c(5, 7, 9, 4, 2), Fri=c(-3, 5, 8, 9, 4), 
+             Sat=c(3, 6, 9, 4, 1))
+```
+
+**(a)** Use `lapply()` to calculate the minimum temperature for each day.
+
+```{r error=T}
+lapply(temp, min)
+```
+
+**(b)** Use `sapply()` to calculate the maximum temperature for each day.
+
+```{r error=T}
+sapply(temp, max)
+```
+
+**(c)** Define a function `my_avg()` which takes a vector of temperatures and calculates the average of the minimum and maximum temperatures of the vector for each day.
+Complete the following R codes.
+
+```{r error=T}
+my_avg <- function(x) {
+  (min(x) + max(x)) / 2
+}
+```
+
+**(d)** Use `my_avg()` function inside `lapply()` to apply it over the vectors inside `temp`.
+
+```{r error=T}
+lapply(temp, my_avg)
+
+```
+
+**(e)** Define a function `extremes()` which takes a vector of numerical values and returns a vector containing the minimum and maximum values of a given vector, with the names "min" and "max", respectively.
+
+```{r error=T}
+extremes <- function(x) {
+  c(min = min(x), max = max(x))
+  
+}
+```
+
+**(f)** Apply `extremes()` function over the vector `temp` using `sapply()`.
+
+```{r error=T}
+sapply(temp, extremes)
+class(lapply(temp, extremes))
+```
+
+**(g)** Apply `extremes()` function over the vector `temp` using `vapply()`.
+
+```{r error=T}
+vapply(temp, extremes, numeric(2))
+```
+
+**(h)** Convert the following `sapply()` function to `vapply()`.
+Their results should be exactly the same.
+
+```{r}
+sapply(temp, max)
+```
+
+```{r error=T}
+vapply(temp, max, numeric(1))
+```
+
+**(i)** Convert the following `sapply()` function to `vapply()`.
+Their results should be exactly the same.
+
+```{r}
+sapply(temp, function(x, y){mean(x)>y}, y=5)
+```
+
+```{r error=T}
+vapply(temp, function(x, y){mean(x)>y},logical(1), y = 5)
+```
+
+## Question 2
+
+A pre-loaded data set `InsectSprays` contains the number of insects found on various agricultural units and the type of insect spray that was used on each unit.
+
+```{r}
+head(InsectSprays)
+class(InsectSprays)
+```
+
+**(a)** Use `tapply()` to find the total insect counts by each spray type.
+
+```{r error=T}
+tapply(InsectSprays$count, InsectSprays$spray, sum)
+
+
+```
+
+**(b)** Compute the percentage of agricultural units that had at least five bugs on them for each spray type.
+When printing it out, round the percentages to the nearest whole number.
+
+To do so, you may consider the following steps:
+
+1.  Find all possible spray types.
+    Do the following steps for each spray type using a `for` loop.
+    That is, run a `for` loop over all possible spray types.
+
+2.  Find the numbers of insects.
+    It is a numeric vector.
+
+3.  For each element of that vector, check whether or not it is greater than or equal to 5.
+    Then, your output will be a logical value.\
+    After checking all elements, your output will be a logical vector.
+
+4.  If you calculate the sum of all elements of the logical vector, you will have the total number of agricultural units which had at least 5 bugs.
+    Wait, this is not what we want to do.
+    Move to Step 5.
+
+5.  Calculate the *mean* of all elements of the logical vector.
+    Then, you will have the proportion of agricultural units which had at least 5 bugs.
+    It will be between 0 and 1.
+
+6.  To obtain the *percentage* of agricultural units which had at least 5 bugs, you need to multiply the proportion by 100.
+
+7.  Round the percentage to the nearest whole number.
+    Write Steps 2-7 in one line below.
+
+```{r error=T}
+unique_sprays <- unique(as.character(InsectSprays$spray))
+
+for (type in unique_sprays) {
+  counts_for_type <- InsectSprays$count[as.character(InsectSprays$spray) == type]
+  
+  units_with_at_least_5_bugs <- 0
+  
+  for (count in counts_for_type) {
+    if (!is.na(count) && count >= 5) {
+      units_with_at_least_5_bugs <- units_with_at_least_5_bugs + 1
+    }
+  }
+  
+  proportion <- units_with_at_least_5_bugs / length(counts_for_type)
+  
+  percentage <- proportion * 100
+  
+  rounded_percentage <- round(percentage)
+  
+  cat("For Spray", type, ",", rounded_percentage, "% of units have at least 5 bugs\n") 
+}
+
+
+
+
+
+```
+
+**(c)** Obtain the same numeric results as in part (b), with rounding, but use `tapply()`.
+
+```{r error=T}
+calculate_percentage <- function(counts) {
+  proportion <- mean(counts >= 5, na.rm = TRUE)
+  
+  rounded_percentage <- round(proportion * 100)
+    return(rounded_percentage)
+}
+ tapply(InsectSprays$count, InsectSprays$spray, calculate_percentage)
+
+
+
+```
+
+## Question 3
+
+From the library `MASS`, we have a data set `cats` which contains body and heart weights of samples of male and female cats.
+
+```{r}
+library(MASS)
+head(cats)
+```
+
+**(a)** Using `aggregate()` function, find the mean heart weight for each sex.
+
+```{r error=T}
+aggregate(cats$Hwt, by = list(cats$Sex), FUN = mean)
+```
+
+**(b)** Using `tapply()` function, find the mean heart weight for each sex.
+
+```{r error=T}
+
+tapply(cats$Hwt, cats$Sex, mean)
+```
+
+**(c)** Using `by()` function, find the mean heart weight for each sex.
+
+```{r error=T}
+ by(cats$Hwt, cats$Sex, mean)
+```
+
+**(d)** Using only one `aggregate()` function, find the mean body weight and heart weight for each sex.
+
+**Hint**) Chapter 10 p. 35
+
+```{r error=T}
+aggregate(cbind(cats$Bwt, cats$Hwt), by = list(cats$Sex), FUN = mean)
+```
+
+**(e)** To find the mean body weight and heart weight for each sex, can you use *one* `tapply` function?
+If not, explain why.
+
+**Answer**)tapply expects to work with a single vector of values at a time.
+Since we need to find the means of two different weights (body and heart), we would need to use tapply twice, once for each weight vector, or use a different function that can handle multiple vectors at once like aggregate.
+
+**(f)** To find the mean body weight and heart weight for each sex, we may use `by()` function.
+
+```{r error=T}
+by(cats[,2:3], cats$Sex, mean)
+```
+
+However, we got an error.
+In `by()` function, the first argument could be a matrix or data frame.
+Thus, `cats[,2:3]` is okay to use.
+However, we cannot use `mean()` function for a matrix or data frame.
+
+Modify the `by()` function below to find the mean body weight and heart weight for each sex.
+
+```{r error=T}
+by(cats[,2:3], cats$Sex, mean)
+```
+
+**(g)** Divide the whole data set for each sex, and then save each of them as a component of the list `cats_by_sex`.
+
+```{r error=T}
+cats_by_sex <- split(cats, cats$Sex)
+lapply(cats_by_sex, head)  # to see the first six observations for each component
+```
+
+**(h)** Divide a variable `Hwt` for each sex, and then save each of them as a component of the list `Hwts_by_sex`.
+
+```{r error=T}
+Hwts_by_sex <- split(cats$Hwt, cats$Sex)
+lapply(Hwts_by_sex, head)  
+```
+
+**(i)** Use only `mean()` function to find the mean heart weight of cats whose **body** weight is greater than 2.5.
+
+```{r error=T}
+mean(cats$Hwt[cats$Bwt > 2.5], na.rm = TRUE)
+```
+
+**(j)** Use `aggregate()` function to find the mean heart weight of cats whose **body** weight is greater than 2.5.
+
+-   Hint: for each cat, check whether their body weight is greater than 2.5 or not. Then, you will have a logical vector for all cats. Use this logical vector as a grouping variable inside `aggregate()` function. For example, copy your code from part (a) and replace `Sex` with your logical vector.
+
+```{r error=T}
+aggregate(cats$Hwt, by = list(cats$Bwt > 2.5), FUN = mean, na.rm = TRUE)
+```
+
+**(k)** Use only `mean()` function to find the mean heart weight of *female* cats whose **body** weight is greater than 2.5.
+
+```{r error=T}
+mean(cats$Hwt[cats$Bwt > 2.5 & cats$Sex == 'F'], na.rm = TRUE)
+```
+
+**(l)** Using `aggregate()` function, find the mean heart weight of *female* cats whose **body** weight is greater than 2.5.\
+This is similar to part (j), but you would need to check both `Sex` and `Bwt`.
+
+```{r error=T}
+subset_cats <- subset(cats, Bwt > 2.5 & Sex == 'F')
+aggregate(subset_cats$Hwt, by = list(subset_cats$Sex), FUN = mean, na.rm = TRUE)
+```
+
+## Question 4
+
+In the R package `faraway`, there is a data set `diabetes` containing 19 variables.
+To see the description of variables, type `?diabetes` on the Console.
+
+```{r}
+library(faraway)
+head(diabetes, 3)
+```
+
+**(a)** Using `aggregate()` function, find the mean of Total Cholesterol for each location.
+
+```{r error=T}
+aggregate(chol ~ location, data = diabetes, FUN = mean, na.rm = TRUE)
+```
+
+**(b)** Using `tapply()` function, find the mean of Total Cholesterol for each location.
+
+```{r error=T}
+tapply(diabetes$chol, diabetes$location, mean)
+```
+
+**(c)** In part (b), one of the outcomes was NA.
+Right?
+It might be because of missing values.
+Calculate the number of missing values in `chol`.
+
+```{r error=T}
+sum(is.na(diabetes$chol))
+```
+
+**(d)** Modify your code in part (b) to exclude the missing value(s) from calculation.
+
+```{r error=T}
+tapply(diabetes$chol, diabetes$location, mean, na.rm = TRUE)
+```
+
+**(e)** To calculate a $100(1-p)$th percentile of `x`, we use `quantile(x, probs=p)` in R.
+
+For example, to find the 64th percentile, we use `quantile(x, probs=0.64)`.
+The 64th percentile means that 64% of data have lower values.
+
+Find the 20th percentile of Total Cholesterol for each location.
+Use *one* of `aggregate()`, `tapply()`, `by()` functions.
+
+```{r error=T}
+aggregate(chol ~ location, data = diabetes, FUN = function(x) quantile(x, probs = 0.20, na.rm = TRUE))
+```
+
+**(f)** Find the standard deviation of Total Cholesterol for each location and gender.
+Use *one* of `aggregate()`, `tapply()`, `by()` functions.
+
+```{r error=T}
+by(diabetes$chol, list(diabetes$location, diabetes$gender), sd, na.rm = TRUE)
+```
+
+## Question 5
+
+Using `mapply()` function, redo Question 13 parts (a)-(d).
+That is, calculate $\chi_{7,0.025}^2$, $\chi_{7,0.975}^2$, $\chi_{9,0.05}^2$, $\chi_{9,0.95}^2$.
+
+```{r error=T}
+mapply(qchisq, p = c(0.025, 0.975, 0.05, 0.95), df = c(7, 7, 9, 9), 
+lower.tail = c(TRUE, FALSE, TRUE, FALSE))
+
+```
+
+## Question 6
+
+The Brunswick Research Organization surveyed randomly selected individuals and asked them the primary way they received the daily news.
+Their choices were via newspaper (N), television (T), radio (R), or Internet (I).
+
+```{r}
+news <- c("N", "N", "T", "T", "T", "I", "R", "R", "I", "T", 
+          "I", "N", "R", "R", "I", "N", "N", "I", "T", "N", 
+          "I", "R", "T", "T", "T", "T", "N", "R", "R", "I", 
+          "R", "R", "I", "N", "T", "R", "T", "I", "I", "T", 
+          "T", "I", "N", "T", "T", "I", "R", "N", "R", "T")
+
+
+```
+
+**(a)** Complete the following frequency table.
+
+|   Responses    | Frequency | Relative Frequency |
+|:--------------:|:---------:|:------------------:|
+|  Internet (I)  |    12     |        0.24        |
+| Newspaper (N)  |    10     |        0.2         |
+|   Radio (R)    |    12     |        0.24        |
+| Television (T) |    16     |        0.32        |
+|     Total      |    50     |        1.00        |
+
+```{r error=T}
+news_counts <- table(news)
+news_counts
+```
+
+**(b)** Create a bar graph of the `news` data as follows:
+
+-   Use your favorite colors for each bar (Use four different colors)
+-   Add the x-axis and y-axis labels
+-   Add a title
+-   Add a legend (If the legend hides some of bars, no worry.)
+
+```{r error=T}
+barplot(news_counts, 
+        col = c("blue", "green", "red", "purple"),
+        xlab = "News Type", 
+        ylab = "Frequency", 
+        main = "Frequency of News Types",
+        legend.text = TRUE) 
+```
+
+**(c)** Create a pie chart of the `news` data.
+
+-   Instead of N, T, R, and I, use Newspaper, Television, Radio, and Internet for the labels. To change the labels, use `labels` argument. For example, `labels=c("female", "male")` inside `pie()` function. Keep in mind that the labels must be sorted in alphabetical order.
+-   Use the same colors as in part (b).
+-   Add a title.
+-   Make the size of labels 30% bigger.
+
+```{r error=T}
+labels_sorted <- c("Internet", "Newspaper", "Radio", "Television")
+colors <- c("purple", "blue", "red", "green") # Use the same colors as in the bar graph
+
+# Sort the counts to match the sorted labels
+counts_sorted <- news_counts[c("I", "N", "R", "T")]
+
+# Create a pie chart
+pie(counts_sorted, 
+    labels = labels_sorted, 
+    col = colors, 
+    main = "Distribution of News Types", 
+    cex = 1.3) # Increase label size by 30%
+```
+
+## Question 7
+
+Fifty off-campus students were asked how long it takes them to get to school.
+The times (in minutes) are stored in `school`.
+
+```{r}
+school <- c(23, 22, 29, 19, 12, 18, 17, 30, 11, 27,
+            11, 18, 26, 25, 20, 25, 15, 24, 21, 31, 
+            29, 14, 22, 25, 29, 24, 12, 30, 27, 21,
+            27, 25, 21, 14, 28, 17, 17, 24, 20, 26,
+            13, 20, 27, 26, 17, 18, 25, 21, 33, 29)
+
+```
+
+**(a)** Create a stem-and-leaf plot.
+
+```{r error=T}
+stem(school)
+```
+
+Do you think it is a skewed distribution?
+
+**Answer:**
+
+**(b)** Construct a histogram.
+
+-   Choose bins as [9, 13], [14, 18], [19, 23], [24, 28], [29, 33].
+-   Change a title and x-axis label to be more informative.
+-   Change the y-axis limits as [0, 20]
+
+```{r error=T}
+hist(school, 
+     freq = TRUE, # Ensure frequencies are plotted
+     breaks = c(9, 14, 19, 24, 29, 34),
+     main = "Histogram of Commute Times with Density Line", 
+     xlab = "Commute Time to School (minutes)",
+     ylim = c(0, 20),
+     col = "blue",right = F)
+    
+density(school)
+```
+
+From the data, it looks like the first class [9,13] has 5 students and the second class [14,18] has 10 students.
+Did you have the same numbers on your histogram?
+If not, you may consider adding `right=F` argument or change your class intervals.
+
+**(c)** Complete the following frequency table.
+
+| Class Interval | Frequency | Relative Frequency |
+|:--------------:|:---------:|:------------------:|
+|      9-13      |     5     |        0.1         |
+|     14-18      |    10     |        0.2         |
+|     19-23      |    11     |        0.22        |
+|     24-28      |    16     |        0.32        |
+|     29-33      |     8     |        0.16        |
+|     Total      |    50     |        1.00        |
+
+In this problem, you need to change your variable into a categorical variable.
+To do so, you may use `cut()` function studied in Chapter 4 on pages 45-46, and then apply `table()` function.
+
+Again, make sure that the first class [9,13] has 5 students and the second class [14,18] has 10 students.
+
+```{r error=T}
+breaks <- c(9, 13, 18, 23, 28, 33)
+school_cat <- cut(school, breaks = breaks, include.lowest = TRUE)
+table(school_cat)
+```
+
+**(d)** Draw a histogram and add a density line on it.
+For this question, you may use the default class intervals.
+
+```{r error=T}
+histogram <- hist(school, freq = TRUE,
+                  main = "Histogram with Density Line",
+                  xlab = "Commute Time to School (minutes)",
+                  col = "blue")
+density_values <- density(school)
+density_values$y <- density_values$y * length(school) * diff(histogram$mids)[1]
+lines(density_values, col = "red", lwd = 2)
+
+
+```

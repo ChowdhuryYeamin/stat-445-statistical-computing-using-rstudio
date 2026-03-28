@@ -1,0 +1,390 @@
+---
+title: "Homework #9"
+author: "Name: Yeamin Chowdhury"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: sentence
+---
+
+# In the following questions, you should use R.
+
+## Question 1
+
+Assume that you buy a lottery ticket in 50 lotteries, in each of which your chance of winning a prize is 0.01.
+
+**(a)** What is the probability that you will win a prize exactly once?
+
+```{r error=T}
+n <- 50
+p <- 0.01
+dbinom(1, n, p)
+
+```
+
+**(b)** What is the probability that you will win a prize at least ten times?
+
+```{r error=T}
+at_least_ten_times <- 1 - pbinom(9, n, p)
+at_least_ten_times
+```
+
+## Question 2
+
+On average, a textbook author makes two wordprocessing errors per page on the first draft of her textbook.
+In this question, we can assume that the number of errors follows a Poisson distribution.
+
+**(a)** What is the probability that on the next page she will make two or more errors?
+
+```{r error=T}
+lamda <- 2
+1 - ppois(1, lamda)
+```
+
+**(b)** What is the probability that on the next page she will make no errors?
+
+```{r error=T}
+dpois(0, lamda)
+```
+
+**(c)** From the Poisson distribution, generate 10 random numbers.
+
+```{r error=T}
+set.seed(2023)
+rpois(10, lamda)
+```
+
+## Question 3
+
+Find the following probabilities.
+
+**(a)** $P(0\leq Z \leq 2.33)$
+
+```{r error=T}
+pnorm(2.33) - pnorm(0)
+```
+
+**(b)** $P(-1.52 \leq Z \leq 0)$
+
+```{r error=T}
+pnorm(0) - pnorm(-1.52)
+```
+
+**(c)** $P(-1.25 \leq Z \leq 0.75)$
+
+```{r error=T}
+pnorm(0.75) - pnorm(-1.25)
+```
+
+**(d)** $P(Z > 1.82)$
+
+```{r error=T}
+1 - pnorm(1.82)
+```
+
+**(e)** $P(Z \leq 1.46)$
+
+```{r error=T}
+pnorm(1.46)
+```
+
+**(f)** $P(Z> -2.05)$
+
+```{r error=T}
+1 - pnorm(-2.05)
+```
+
+**(g)** $P(Z< -0.33)$
+
+```{r error=T}
+pnorm(-0.33)
+```
+
+**(h)** $P(1.2<Z<1.8)$
+
+```{r error=T}
+pnorm(1.8) - pnorm(1.2)
+```
+
+**(i)** $P(|Z|<1.28)$
+
+```{r error=T}
+pnorm(1.28) - pnorm(-1.28)
+```
+
+## Question 4
+
+Find the following probabilities when $X \sim N(2, 4)$.
+
+**(a)** $P(X \geq 1)$
+
+```{r error=T}
+mu <- 2
+sigma <- 2
+1 - pnorm(1, mean = mu, sd = sigma)
+```
+
+**(b)** $P(1 \leq X < 6)$
+
+```{r error=T}
+pnorm(6, mean = mu, sd = sigma) - pnorm(1, mean = mu, sd = sigma)
+```
+
+**(c)** $P(-1.5 \leq X < -1)$
+
+```{r error=T}
+pnorm(-1, mean = mu, sd = sigma) - pnorm(-1.5, mean = mu, sd = sigma)
+```
+
+**(d)** $P(-2 \leq X - 2 < 2)$
+
+```{r error=T}
+pnorm(4, mean = mu, sd = sigma) - pnorm(0, mean = mu, sd = sigma)
+```
+
+## Question 5
+
+The lifetime of a battery in a certain application is normally distributed with mean $\mu = 10$ hours and standard deviation $\sigma = 2$ hours.
+
+**(a)** What is the probability that a battery will last more than 17 hours?
+
+```{r error=T}
+mu_5 <- 10
+sigma_5 <- 2
+1 - pnorm(17, mean = mu_5, sd = sigma_5)
+```
+
+**(b)** What is the probability that a battery will last less than 11 hours?
+
+```{r error=T}
+pnorm(11, mean = mu_5, sd = sigma_5)
+```
+
+**(c)** What is the probability that the lifetime of a battery is between 12.5 and 17 hours?
+
+```{r error=T}
+pnorm(17, mean = mu_5, sd = sigma_5) - pnorm(12.5, mean = mu_5, sd = sigma_5)
+```
+
+## Question 6
+
+Find the following z-scores.
+
+**(a)** $z_{0.01}$
+
+```{r error=T}
+qnorm(0.01)
+```
+
+**(b)** $z_{0.05}$
+
+```{r error=T}
+qnorm(0.05)
+```
+
+**(c)** $z_{0.10}$
+
+```{r error=T}
+ qnorm(0.10)
+```
+
+## Question 7
+
+In the previous question, it was not convenient to type an argument `lower.tail=F`.
+
+**(a)** To avoid this problem, let's define our own function to calculate $z_\alpha$ without typing `lower.tail=F`.
+
+Name the function as `z.alpha` and the only argument we enter is $\alpha$.
+For example, `z.alpha(0.05)` should give us the value of $z_{0.05}$.
+
+(you may use a built-in R function such as `qnorm()`, `pnorm()`, `dnorm()`.)
+
+```{r error=T}
+z.alpha <- function(alpha) {
+  return(qnorm(1 - alpha))
+}
+```
+
+**(b)** Using `z.alpha()` function, find $z_{0.05}$.
+
+```{r error=T}
+z.alpha(0.05)
+```
+
+## Question 8
+
+**(a)** Using `rbinom()` function, let's do some experiments to toss a coin.
+The probability of getting a head is 30%.
+Toss a coin 10 times, and print out the outcomes.
+At each toss, the outcome is 1 if the coin comes up heads; 0 otherwise.
+Thus, you should have a vector with 10 values.
+
+```{r error=T}
+set.seed(2023)
+rbinom(10, 1, 0.3)
+```
+
+**(b)** Using `dbinom()` function, calculate the probability of getting heads exactly twice.
+
+```{r error=T}
+dbinom(2, 10, 0.3)
+```
+
+**(c)** The probability calculated in part (b) is a theoretical probability based on the binomial distribution.
+
+Now we will conduct some simulation to calculate an empirical probability based on experiments.
+It is more complicated.
+So, let me explain it step by step.
+
+(1) Using `rbinom()` function, we toss 10 coins 10,000 times.
+    The probability of getting a head is 30%.
+    Each time we toss 10 coins, we count how many heads we have.
+    It must be between 0 and 10.
+    After tossing 10 coins 10,000 times, we save the outcomes into a variable `x`.
+    Thus, `x` will be a numeric vector of length 10000.
+    (Remember that you don't need to toss 10 coins 10,000 times separately. You only need to use one `rbinom()` function.
+    Please don't print out those 10,000 values.)
+
+(2) Now let's find when we had 2 heads out of 10 coins.
+    Since we repeated 10,000 times, we must have had 2 heads so many times (among 10,000 repetitions).
+    Again, never print out those values!
+    Check whether we had 2 heads or not for each repetition, and then save the output as `two`.
+    The variable `two` must be a logical vector.
+    `TRUE` means that we had 2 heads.
+    The index location of `TRUE` value shows the experiments we had 2 heads.
+
+(3) Calculate the mean of `two`.
+    The mean of these logical values is the same as the proportion of 2 heads.
+
+```{r error=T}
+set.seed(2023)
+
+# (1) 
+x <- rbinom(10000, 10, 0.3)
+
+# (2)
+two <- x == 2
+  
+# (3)
+mean(two)
+```
+
+**(d)** In part (c), the mean of `two` was the proportion of 2 heads obtained from 10,000 experiments.
+Thus, we call this value an "empirical probability".
+
+What was your empirical probability in part (c)?
+
+```         
+0.2397
+```
+
+In part (b), we calculated the theoretical probability of getting 2 heads from a binomial distribution.
+
+Have you got a similar value?
+We repeated the same experiment 10,000 times.
+Thus, the empirical probability must be very similar to the theoretical probability.
+If not, something was wrong in your code.
+:)
+
+**Answer)**
+
+```         
+0.2334744. It is very similar.
+```
+
+## Question 9
+
+**(a)** We have a biased coin with probability of a head 30%, and flip it 10 times.
+Using `pbinom()` function, find the probability of getting at least 5 heads.
+
+```{r error=T}
+1 - pbinom(4, 10, 0.3)
+```
+
+**(b)** Let's try to find an empirical probability.
+
+(1) We toss the same biased coin 10 times, and repeat this experiment 10,000 times.
+    It is the same as tossing 10 coins 10,000 times.
+    Thus, at each time, we toss 10 coins and count how many heads we had.
+    Store the number of heads to `y`.
+    Since we repeat this experiment 10,000 times, `y` will be a numeric vector with 10,000 values.
+    Each element must be between 0 and 10.
+
+(2) For each element of `y`, check whether the number of heads is at least 5 or not.
+    Here your output must be a logical value.
+    After examining all elements in `y`, you will have a logical vector with 10,000 entries.
+    Save this logical vector as `five`.
+
+(3) Calculate the mean of `five`.
+    It is the same as the proportion of experiments in which we had at least 5 heads.
+
+```{r error=T}
+set.seed(2023)
+
+# (1) 
+y <- rbinom(10000, 10, 0.3)
+
+# (2)
+five <- y >= 5
+
+  
+# (3)
+mean(five)
+```
+
+**(c)** In part (b), we executed three lines in R.
+Let's rewrite those three lines into just one.
+
+```{r error=T}
+set.seed(2023)
+mean(rbinom(10000, 10, 0.3) >= 5)
+```
+
+## Question 10
+
+Previously we calculated an empirical probability and an empirical cumulative probability for a binomial distribution.
+
+Now let's calculate the average empirically.
+
+**(a)** We have a biased coin with probability of a head 30%, and flip it 25 times.
+Let $X$ be the number of heads.
+Calculate the expected number of heads.
+That is, $E(X)=np$.
+(This is not an empirical average. This is the expected value theoretically computed.)
+
+```{r error=T}
+n <- 25
+p <- 0.3
+n * p
+```
+
+**(b)** We toss 25 coins, each having a probability of coming up heads of 0.3.
+We repeat this experiment 10,000 times.
+Calculate the average of the number of heads.
+
+```{r error=T}
+set.seed(2023)
+mean(rbinom(10000, 25, 0.3))
+```
+
+## Question 11
+
+Let's try to find the variance in a binomial distribution.
+
+**(a)** We have a biased coin with probability of a head 30%, and flip it 25 times.
+Let $X$ be the number of heads.
+Calculate the variance of the number of heads.
+That is, $V(X)=np(1-p)$.
+(This is not an empirical variance. This is the variance theoretically computed.)
+
+```{r error=T}
+n * p * (1 - p)
+```
+
+**(b)** To calculate an empirical variance, we toss 25 coins, each having a probability of coming up heads of 0.3, and repeat this experiment 10,000 times.
+Calculate the variance of the number of heads from this experiment.
+
+```{r error=T}
+set.seed(2023)
+var(rbinom(10000, 25, 0.3))
+```

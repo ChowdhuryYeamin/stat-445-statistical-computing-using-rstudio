@@ -1,0 +1,182 @@
+---
+title: "Exam 2"
+output: html_document
+---
+
+
+## Question 1
+
+
+If you have an infinite loop, please change `error=T` to `eval=F` in the R code chunk to generate an HTML file.
+
+
+__(a)__
+
+
+```{r error=T}
+myprime <- function(x){
+  for(i in length(x)){
+    temp <- 2
+    if(is.numeric(x) && length(x) == 1 && x %% 1 == 0 && x > 1){
+      if(x %% temp == 0 || x == temp)
+      {
+        print("x is not a prime number")
+        break
+      }else{
+        temp <- temp + 1
+        next
+      }
+      
+    else{
+      print("x is a prime number")
+      
+    }
+    
+  }
+  
+  }
+
+
+
+myprime(37)
+myprime(10)
+myprime(0)
+myprime(-2)
+myprime(2.5)
+```
+
+
+__(b)__
+
+
+```{r error=T}
+
+
+myprime(37)
+myprime(10)
+myprime(0)
+myprime(-2)
+myprime(2.5)
+```
+
+
+## Question 2
+
+
+__(a)__
+
+
+```{r error=T}
+state <- as.data.frame(read.table("/Users/yaminayon/Downloads/exam2_data-2.txt", header=T, sep="\t"))
+head(state)
+
+```
+
+
+__(b)__
+
+
+```{r error=T}
+sum(state$Region == "Northeast")
+```
+
+
+__(c)__
+
+
+```{r error=T}
+state[state.region == "South"]
+```
+
+
+__(d)__
+
+
+```{r error=T}
+state_by_income <- state[order(state$Income, decreasing = TRUE), ]
+state_by_income
+```
+
+
+__(e)__
+
+
+```{r error=T}
+
+```
+
+
+__(f)__
+
+
+```{r error=T}
+
+```
+
+
+__(g)__
+
+
+```{r error=T}
+
+```
+
+
+__(h)__
+
+
+```{r error=T}
+
+```
+
+
+## Question 3
+
+
+__(a)__
+
+
+```{r error=T}
+skewness <- function(x, n){
+  
+  y <- (n/(n-1)*(n-2))
+  m <- mean(x)
+  su = 0
+  for(i in x){
+    su = su + ((x[i] - m)/var(x))^3
+  }
+  
+  sa <- y * su
+  
+  return (sa)
+  
+}
+```
+
+
+__(b)__
+
+
+```{r error=T}
+x <- c(0.56, -0.31, 0.57, 0.47, -0.56, 0.68, -0.22, 0.53, -0.49, -0.56, 
+       1.38, 0.01, 0.13, 0.57, -0.66, -0.24, 1.07, 0.41, -0.01, 0.16)
+
+sa <- skewness(x, length(x))
+sa
+```
+
+
+## Question 4
+
+
+```{r error=T}
+mydata <- list(x1=seq(-4,4,length=6), x2=matrix(-3:2,2,3))
+mydata
+mydata[[1]]
+mydata$x2
+mydata[["x1"]]
+
+
+```
+
+
